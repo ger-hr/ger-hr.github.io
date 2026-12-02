@@ -1521,13 +1521,25 @@ function apiPrefetch(list) {
   setTimeout(() => (window.requestIdleCallback ? requestIdleCallback(run, { timeout: 3000 }) : run()), 1200);
 }
 /* เปิดผ่าน Apps Script = google.script.run · เปิดจาก GitHub Pages (ger-hr.github.io/portal) = fetch → doPost */
-const EXEC_URL = 'https://script.google.com/macros/s/AKfycbw4MxM5Q6wbsZ5vFEpzZI8SXJv8QYetnE8HbGKeYdRxmcK8Kc2JaIT6r58s8lu8vvhPyg/exec';
+const EXEC_URL = 'https://script.google.com/macros/s/AKfycbw4MxM5Q6wbsZ5vFEpzZl8SXJv8QYetnE8HbGKeYdRxmcK8Kc2JalT6r58s8lu8vvhPyg/exec';
 const HAS_GSR = !!(window.google && google.script && google.script.run);
+/* เรียก Apps Script จากหน้าเว็บนอก Google แบบ JSONP (โหลดเป็น <script>) — ไม่ติด CORS · ข้อมูลใหญ่แบ่งส่งเป็นชิ้น */
+function gasJsonp_(url){return new Promise((res,rej)=>{const cb="__gas"+Date.now().toString(36)+Math.random().toString(36).slice(2,8),s=document.createElement("script");let done=false,t=0;
+  const fin=()=>{done=true;clearTimeout(t);try{delete window[cb]}catch(x){window[cb]=undefined}s.remove()};
+  window[cb]=d=>{if(done)return;fin();res(d)};s.onerror=()=>{if(done)return;fin();rej(new Error("เชื่อมต่อระบบไม่ได้ ตรวจสอบอินเทอร์เน็ตแล้วลองใหม่"))};
+  t=setTimeout(()=>{if(done)return;fin();rej(new Error("ระบบตอบช้าเกินไป กรุณาลองใหม่"))},180000);
+  s.src=url+(url.indexOf("?")<0?"?":"&")+"cb="+cb;(document.head||document.documentElement).appendChild(s)})}
+function gasB64_(str){const b=new TextEncoder().encode(str);let bin="";for(let i=0;i<b.length;i+=0x8000)bin+=String.fromCharCode.apply(null,b.subarray(i,i+0x8000));return btoa(bin).replace(/\+/g,"-").replace(/\//g,"_")}
+async function gasCall_(exec,obj){const q=gasB64_(JSON.stringify(obj)),CH=6000;
+  if(q.length<=CH)return gasJsonp_(exec+"?q="+encodeURIComponent(q));
+  const id="u"+Date.now().toString(36)+Math.random().toString(36).slice(2,10),n=Math.ceil(q.length/CH);let next=0;
+  const send=async i=>{const u=exec+"?ck="+id+"&i="+i+"&d="+encodeURIComponent(q.slice(i*CH,(i+1)*CH));try{await gasJsonp_(u)}catch(x){await gasJsonp_(u)}};
+  const worker=async()=>{while(next<n){const i=next++;await send(i)}};
+  await Promise.all([worker(),worker(),worker(),worker()]);
+  return gasJsonp_(exec+"?cid="+id+"&cn="+n)}
 function apiCall(action, payload) {
   if (!HAS_GSR) {
-    return fetch(EXEC_URL, { method: 'POST', body: JSON.stringify({ action: action, token: State.token, payload: payload || {} }) })
-      .then(r => { if (!r.ok) throw new Error('เชื่อมต่อระบบไม่ได้ (' + r.status + ') ลองใหม่อีกครั้ง'); return r.json(); },
-            () => { throw new Error('เชื่อมต่อระบบไม่ได้ ตรวจสอบอินเทอร์เน็ตแล้วลองใหม่'); })
+    return gasCall_(EXEC_URL, { action: action, token: State.token, payload: payload || {} })
       .then(res => {
         if (res && res.ok) return res.data;
         const msg = res ? res.error : 'เกิดข้อผิดพลาด';
