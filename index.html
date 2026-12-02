@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="th"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1d2433">
+<title>GE HR Hub · German Engineering</title>
+<link rel="icon" href="logo.png"><link rel="apple-touch-icon" href="logo.png">
+<meta property="og:title" content="GE HR Hub · German Engineering"><meta property="og:description" content="ศูนย์รวมข้อมูลพนักงาน German Engineering">
+<style>html,body{margin:0;height:100%;background:#1d2433;overflow:hidden}
+iframe{position:fixed;inset:0;width:100%;height:100%;border:0}
+.ld{position:fixed;inset:0;display:grid;place-items:center;color:#fff;font:16px sans-serif}</style>
+</head><body>
+<div class="ld">กำลังโหลด…</div>
+<iframe id="app" title="GE HR Hub · German Engineering" allow="clipboard-read; clipboard-write; camera" allowfullscreen></iframe>
+<script>
+// จำการเข้าสู่ระบบไว้ในเครื่อง จนกว่าจะกด "ออกจากระบบ"
+const EXEC="https://script.google.com/macros/s/AKfycbya9_eabCqLLArEhrDQRK8unh5mLHgw5aXJHunzl17q0ti3xIuDxCGpbRVpMMFayWkk6w/exec",KEY="gehub-sid";
+let sid="";try{sid=localStorage.getItem(KEY)||""}catch(e){}
+document.getElementById("app").src=EXEC+(sid?"?sid="+encodeURIComponent(sid):"");
+addEventListener("message",e=>{let h="";try{h=new URL(e.origin).hostname}catch(x){}
+  if(!/(^|\.)googleusercontent\.com$|^script\.google\.com$/.test(h))return;const d=e.data||{};
+  try{if(d.ghub==="sid"&&d.sid)localStorage.setItem(KEY,d.sid);if(d.ghub==="logout")localStorage.removeItem(KEY)}catch(x){}});
+</script>
+</body></html>
