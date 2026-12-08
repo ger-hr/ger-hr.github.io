@@ -1034,6 +1034,11 @@ button.bd-i{font:inherit;text-align:left;cursor:pointer;grid-template-columns:au
 .vc.multi .vc-st{background:#1d2433}.vc-trips{display:grid;gap:6px}.vc-trip{border:1px solid var(--line);background:#fff;border-radius:10px;padding:6px 8px;display:grid;gap:1px}.vc-trip.clash{border-color:var(--red);background:#fff5f5}
 .vt-h{display:flex;justify-content:space-between;align-items:center;gap:6px}.vt-h b{font-size:13px;color:var(--char)}.vc-trip small{font-size:11.5px;color:var(--muted)}.vt-x{color:var(--red)!important;font-weight:600}
 .th-big.down{background:#f6f0e0;color:#7a5a12}
+.trtmr-h{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}.trtmr-h h3{margin:0;font-size:18px}.trtmr-h small{color:var(--muted,#6b7280)}
+#trPrintArea{display:none}
+@media print{body.trprinting>*:not(#trPrintArea){display:none!important}body.trprinting #trPrintArea{display:block}body.trprinting{background:#fff!important}@page{size:A4;margin:10mm}}
+.tp{font-family:Prompt,sans-serif;color:#000;font-size:11.5px}.tp h1{background:#555;color:#fff;text-align:center;font-size:18px;margin:0 0 6px;padding:6px}.tp table{width:100%;border-collapse:collapse;table-layout:fixed}.tp td{border:1px solid #333;padding:4px 6px;vertical-align:top;word-break:break-word;border-radius:0}.tp td.tp-l{background:#666;color:#fff;font-weight:600;font-size:10.5px}.tp td.tp-v{background:#fff}.tp .big{font-size:16px}.tp tr.tall td{height:44px}.tp tr.tall2 td{height:70px}.tp h2{font-size:14px;margin:6px 0 2px}.tp-cut{margin:8px 0;color:#555;letter-spacing:1px}.tp-sub{margin:0 0 4px;font-weight:600}.tp-chk{display:grid;grid-template-columns:repeat(5,1fr);gap:4px 10px;margin-bottom:8px}.tp-car{display:grid;grid-template-columns:1fr 2fr 1fr;gap:8px}.tp-car div{border:1px solid #333;height:120px;padding:4px}.tp p{margin:6px 0}.tp-sign{text-align:right;margin-top:18px}
+.vc.next{background:#f3f7ff;border-color:#c9d8f5}.vc.next .vc-st{background:#2357c6}.vc.isnew{box-shadow:0 0 0 2px #2357c6 inset}
 .vc-pr{width:100%;justify-content:center;margin-top:8px;font-size:13.5px}.vc-trip .vc-pr{margin-top:6px;padding:4px 10px;font-size:12.5px}.trsyncbar{flex-basis:100%;display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:4px}.trsync{font-size:13px;color:var(--muted,#6b7280)}.trsync.err{color:#b42318}
 </style>
 </head>
@@ -1611,7 +1616,7 @@ function vBody(r){const row=(ic,lbl,val,cls)=>val?el("div",{className:"vc-row"+(
   return[row("📍","",r.prov||"–","where"),row("🏢","",r.dest),row("🙋","ผู้จอง",r.who),row("🧑‍✈️","คนขับ",r.drv||"ยังไม่ระบุ"),row("👥","ผู้โดยสาร",r.paxF,"pax")].filter(Boolean)}
 function vDates(r){const d=(x,lbl)=>el("div",{className:"vc-d"},[el("small",{text:lbl}),el("b",{text:thDate(x.d)}),x.t?el("span",{text:"🕗 "+x.t+" น."}):null]);return el("div",{className:"vc-dates"},[d(r.go,"🚩 วันที่ไป"),d(r.back,"🏁 วันที่กลับ")])}
 function trRows(){
-  return(D.trA||[]).map(x=>{const go=trDT(x[7]),back=trDT(x[25]);return{id:x[0],who:(x[2]||"").replace(/\s+/g," ").trim(),dept:(x[3]||"").trim(),prov:(x[5]||"").trim(),dist:(x[6]||"").trim(),go,back:back||go,job:(x[9]||"").trim(),detail:(x[12]||"").replace(/\s+/g," ").trim(),pax:(x[13]||"").trim(),drv:trName(x[33]),paxF:trFirst(x[13]),dest:(x[14]||"").replace(/\s+/g," ").trim(),vr:(x[16]||"").trim().replace(/^-$/,""),appr:(x[18]||"").trim(),type:(x[21]||x[4]||"").trim(),plate:plateKey(x[22])}})
+  return(D.trA||[]).map(x=>{const go=trDT(x[7]),back=trDT(x[25]);return{id:x[0],who:(x[2]||"").replace(/\s+/g," ").trim(),dept:(x[3]||"").trim(),prov:(x[5]||"").trim(),dist:(x[6]||"").trim(),go,back:back||go,job:(x[9]||"").trim(),detail:(x[12]||"").replace(/\s+/g," ").trim(),pax:(x[13]||"").trim(),drv:trName(x[33]),paxF:trFirst(x[13]),dest:(x[14]||"").replace(/\s+/g," ").trim(),vr:(x[16]||"").trim().replace(/^-$/,""),appr:(x[18]||"").trim(),type:(x[21]||x[4]||"").trim(),plate:plateKey(x[22]),imp:(x[10]||"").trim(),x}})
     .filter(r=>r.id&&r.go&&r.go.d&&!/ไม่อนุมัติ|ยกเลิก|ปฏิเสธ/.test(r.appr))
     .map(r=>{if(r.back.d<r.go.d)r.back={d:r.go.d,t:r.back.t};return r});
 }
@@ -1631,15 +1636,34 @@ function trDateBar(){
     shareBtns(trSummary,"sum"),trSyncLine()])}
 /* พิมพ์ใบกำกับขนส่งจาก VR# (Print_Report_Rev2 → PDF) */
 function prBtn(vr){if(!canCar()||!vr)return null;const b=el("button",{type:"button",className:"btn btn-line vc-pr",text:"🖨️ พิมพ์ใบกำกับ"});b.onclick=e=>{e.stopPropagation();trPrint(vr)};return b}
-async function trPrint(vr){const w=window.open("","_blank");
-  const page=(body)=>{if(!w)return;w.document.open();w.document.write('<!doctype html><meta name="viewport" content="width=device-width,initial-scale=1"><title>ใบกำกับขนส่ง VR# '+esc(vr)+'</title><body style="margin:0;font-family:sans-serif;background:#525659">'+body+'</body>');w.document.close()};
-  page('<p style="color:#fff;padding:24px">กำลังสร้างใบกำกับ VR# '+esc(vr)+' …</p>');toast("กำลังสร้างใบกำกับ VR# "+vr+"…");
-  try{const r=await run("printTransport",vr),data="data:application/pdf;base64,"+r.b64;
-    const bin=atob(r.b64),a=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)a[i]=bin.charCodeAt(i);const url=URL.createObjectURL(new Blob([a],{type:"application/pdf"}));
-    if(w){page('<div style="background:#1d2433;color:#fff;padding:10px 14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap"><b style="flex:1">🖨️ ใบกำกับขนส่ง VR# '+esc(vr)+'</b><a href="'+data+'" download="'+esc(r.name)+'" style="background:#d71920;color:#fff;padding:8px 14px;border-radius:8px;text-decoration:none;font-weight:600">⬇️ ดาวน์โหลด PDF</a></div><iframe src="'+url+'" style="border:0;width:100%;height:calc(100vh - 56px)"></iframe>')}
-    else{const l=el("a",{href:data,download:r.name});document.body.append(l);l.click();l.remove()}
-    toast("สร้างใบกำกับแล้ว กด Ctrl+P หรือไอคอนเครื่องพิมพ์เพื่อพิมพ์")}
-  catch(x){if(w)w.close();toast("พิมพ์ไม่สำเร็จ: "+lgMsg(x))}}
+const TMF=["มกราคม","กุมภาพันธ์","มีนาคม","เมษายน","พฤษภาคม","มิถุนายน","กรกฎาคม","สิงหาคม","กันยายน","ตุลาคม","พฤศจิกายน","ธันวาคม"];
+const thLong=o=>{if(!o||!o.d)return"–";const[y,m,d]=o.d.split("-");return +d+" "+TMF[+m-1]+" "+y+(o.t?" "+o.t:"")};
+const pv=(x,i)=>String((x&&x[i])||"").replace(/^"+|"+$/g,"").replace(/\s+\n/g,"\n").trim();
+function trPrint(vr){const r=(D.trA||[]).find(x=>String(x[0]).trim()===String(vr).trim());if(!r){toast("ไม่พบข้อมูล VR# "+vr);return}
+  const v=i=>esc(pv(r,i))||"&nbsp;",ap=[pv(r,18),pv(r,19)].filter(Boolean).join(" เพราะ ");
+  const C=(l,val,cs)=>'<td class="tp-l">'+l+'</td><td class="tp-v" colspan="'+(cs||1)+'">'+val+'</td>';
+  const chk=["ยางอะไหล่","คู่มือการใช้รถ/ภาษี","สะอาด","น้ำในหม้อน้ำ","วิทยุ / ซีดี","ที่จุดบุหรี่","น้ำมันเครื่อง","ไม่สะอาด","เครื่องมือเปลี่ยนยาง","ความเสียหาย"];
+  let box=$("#trPrintArea");if(!box){box=el("div",{id:"trPrintArea"});document.body.append(box)}
+  box.innerHTML='<div class="tp"><h1>ใบกำกับขนส่ง Transportation Booking</h1><table><colgroup>'+'<col style="width:13%"><col style="width:12%">'.repeat(4)+'</colgroup>'+
+   '<tr>'+C("ความสำคัญ :",'<b class="big">'+v(10)+'</b>')+C("จัดทำโดย :",v(20),3)+C("เลขที่ใบกำกับ :",'<b class="big">'+v(0)+'</b>')+'</tr>'+
+   '<tr>'+C("ผู้ขอใช้ :",v(2))+C("แผนก :",v(3),3)+C("วัน/เวลา ยื่นขอ :",v(1))+'</tr>'+
+   '<tr>'+C("ผู้ขับรถ :",v(33))+C("พาหนะที่ขอ :",v(4))+C("พาหนะที่ใช้จริง :",v(21))+C("ทะเบียนรถ :",'<b>'+v(22)+'</b>')+'</tr>'+
+   '<tr class="tall">'+C("ผู้โดยสาร :",v(13),3)+C("เอกสารประกอบการนำของออก / นำส่ง :",v(34),3)+'</tr>'+
+   '<tr>'+C("ประเภทงาน :",v(9),7)+'</tr>'+
+   '<tr class="tall2">'+C("รายละเอียดงาน :",v(12),3)+C("รายการนำกลับ (ถ้ามี) :",v(35),3)+'</tr>'+
+   '<tr>'+C("สถานที่ปลายทาง :",v(14),3)+C("ผู้ติดต่อปลายทาง :",v(15),3)+'</tr>'+
+   '<tr>'+C("จังหวัด / อำเภอ :",v(5)+" / "+v(6),3)+C("เบอร์โทร :",v(36),3)+'</tr>'+
+   '<tr>'+C("วัน/เวลา โหลดของ :",v(7),3)+C("ลงชื่อรับทราบ :","&nbsp;",3)+'</tr>'+
+   '<tr>'+C("วัน/เวลา ถึงที่หมาย :",v(8),3)+C("ผลอนุมัติ / เหตุผล :",esc(ap)||"&nbsp;",3)+'</tr>'+
+   '<tr>'+C("ผู้อนุมัติ :",v(17),3)+C("เวลาอนุมัติ :",v(39),3)+'</tr>'+
+   '<tr>'+C("วันที่คืนรถ :",v(25))+C("เวลาออกจริง :","&nbsp;")+C("ไมล์ออก :",v(23),3)+'</tr>'+
+   '<tr>'+C("ต้นทุนโครงการ :",v(16))+C("เวลาเข้าจริง :","&nbsp;")+C("ไมล์เข้า :",v(24),3)+'</tr>'+
+   '</table><div class="tp-cut">✂ ─────────────────────────────────────────────</div><h2>รายงานการตรวจสอบสภาพรถก่อนใช้งานทุกครั้ง</h2><p class="tp-sub">อุปกรณ์จำเป็นที่ต้องมีในรถ</p>'+
+   '<div class="tp-chk">'+chk.map(c=>'<span>☐ '+c+'</span>').join("")+'</div>'+
+   '<div class="tp-car">'+["ยางอะไหล่","สภาพภายใน/นอกตัวรถ","เครื่องมือเปลี่ยนยาง"].map(c=>'<div><small>'+c+'</small></div>').join("")+'</div>'+
+   '<p>หมายเหตุ : ทำเครื่องหมาย X หากพบรอยบุบ กะเทาะ สนิม ขีดข่วน และอื่นๆ</p><p>คำแนะนำ : ................................................................................................................................</p><p class="tp-sign">ลงชื่อผู้ตรวจ : ..........................................................</p></div>';
+  document.body.classList.add("trprinting");const done=()=>{document.body.classList.remove("trprinting");window.removeEventListener("afterprint",done)};
+  window.addEventListener("afterprint",done);setTimeout(()=>{try{window.print()}catch(e){toast("สั่งพิมพ์ไม่ได้: "+e.message)}setTimeout(done,1500)},60)}
 function trSyncLine(){if(!canCar())return null;const s=COMP&&COMP.trSync;const t=s&&s.at?new Date(s.at).toLocaleString("th-TH",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"}):"";
   const lbl=el("span",{className:"trsync"+(s&&s.err?" err":""),text:s?(s.err?"⚠️ ดึงจาก Airtable ไม่สำเร็จ: "+s.err:"🔄 ดึงจาก Airtable ล่าสุด "+t+(s.added?" · เพิ่ม "+s.added+" รายการ":"")):"🔄 ยังไม่ได้เปิดดึงข้อมูลจาก Airtable"});
   const b=el("button",{type:"button",className:"btn btn-line",text:"ดึงตอนนี้"});b.onclick=async()=>{b.disabled=true;b.textContent="กำลังดึง…";
@@ -1647,9 +1671,19 @@ function trSyncLine(){if(!canCar())return null;const s=COMP&&COMP.trSync;const t
   return el("div",{className:"trsyncbar"},[lbl,b])}
 function trSummary(){const d=new Date(TRDATE+"T00:00:00").toLocaleDateString("th-TH",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
   return["🚗 สรุปรถบริษัท "+d,"ออกใช้งาน "+TRTXT.length+" รายการ · ว่าง "+TRFREE.length+" คัน","",...TRTXT.map((t,i)=>(i+1)+") "+t+"\n"),TRFREE.length?"✅ รถว่าง: "+TRFREE.join(", "):"",TRDOWN.length?"🔧 ซ่อม/ไม่พร้อม: "+TRDOWN.join(", "):""].join("\n").trim()}
+const impIc=s=>/ด่วนมาก/.test(s)?"🔴":/ด่วน/.test(s)?"🟠":"🟢";
+const impTx=s=>/ด่วนมาก/.test(s)?"ด่วนมาก":/ด่วน/.test(s)?"ด่วน":"ไม่ด่วน";
+function tmrSummary(list,day){const[y,m,d]=day.split("-");
+  return["@All ","🌅 สรุปรายการจองพรุ่งนี้","📅 "+d+"/"+m+"/"+y,"📊 จำนวน "+list.length+" รายการ",""].join("\n")+"\n"+list.map((r,i)=>{const x=r.x;
+    return["🚗 รายการที่ "+(i+1)+"  "+impIc(r.imp)+" "+impTx(r.imp),"━━━━━━━━━━━━━━","🔖 "+r.id+" | 👤 "+r.who+" | ","🏢 "+r.dept,"🚘 "+(pv(x,4)||r.type||"–")+" → 📍 "+(r.dest||r.prov||"–"),
+      "🕘 ไป "+thLong(r.go),"🕘 กลับ "+thLong(r.back),"📝 "+(r.detail||r.job||"–"),"👨‍✈️ "+(r.drv||pv(x,33)||"ยังไม่ระบุ")+" | 🔢 -"+(r.plate||"ยังไม่ระบุ")].join("\n")}).join("\n\n")}
 function tm(x){return x?(x.d===TRDATE?"":thDate(x.d)+" ")+(x.t||""):"–"}
 Object.assign(DASH,{"transport":{q:["trA"],calc(){
-  const rows=trRows(),veh=trVehicles(rows),today=rows.filter(r=>onDay(r,TRDATE));
+  const rows=trRows(),veh=trVehicles(rows),NM=(()=>{const n=new Date();return n.getHours()*60+n.getMinutes()})();
+  const done=r=>TRDATE===TODAY&&r.back.d===TODAY&&tmin(r.back.t)!=null&&tmin(r.back.t)<=NM&&(r.go.d<TODAY||tmin(r.go.t)==null||tmin(r.go.t)<tmin(r.back.t));
+  const today=rows.filter(r=>onDay(r,TRDATE)&&!done(r)),returned=rows.filter(r=>onDay(r,TRDATE)&&done(r));
+  const NEWVR=new Set(((typeof COMP!=="undefined"&&COMP&&COMP.trSync&&COMP.trSync.vr)||[]).map(String));
+  const TMR=plus(TRDATE,1),tmr=rows.filter(r=>r.go.d===TMR).sort((a,b)=>(a.go.t||"").localeCompare(b.go.t||"")||(+a.id)-(+b.id));
   const usedPl=new Set(today.filter(r=>r.plate).map(r=>r.plate));
   const comp=veh.filter(v=>!/ส่วนตัว/.test(v.type));
   const downV=comp.filter(v=>!usedPl.has(v.plate)&&carDown(v)),free=comp.filter(v=>!usedPl.has(v.plate)&&!carDown(v));
@@ -1700,7 +1734,10 @@ Object.assign(DASH,{"transport":{q:["trA"],calc(){
       const det=el("details",{className:"trdet"},[el("summary",{text:"ดูรายละเอียดแบบตาราง"}),table(["ทะเบียน","ประเภท","สถานะ","ผู้ใช้","ลูกค้า / ปลายทาง","ไป","คืน","งาน"],trows,"ไม่มีข้อมูลรถ")]);
       return[el("div",{className:"ch wide trwrap"},[trDateBar()]),
         el("div",{className:"ch wide trwrap"},[headline]),
-        card("รถแต่ละคันวันนี้อยู่ที่ไหน",el("div",{className:"vgrid"},cardsV),"สีแดง = ออกไปใช้งาน · สีเทา = ว่าง",true),
+        card("🚗 การจองวันนี้ · "+thDate(TRDATE)+(TRDATE===TODAY?" (ตอนนี้)":""),el("div",{className:"vgrid"},cardsV),"สีแดง = ออกไปใช้งาน · สีเทา = ว่าง"+(returned.length?" · คืนรถแล้ววันนี้ "+returned.length+" งาน ("+returned.map(r=>(r.plate||"–")+" VR# "+r.id).join(", ")+")":""),true),
+        el("div",{className:"ch wide trtmr"},[el("div",{className:"trtmr-h"},[el("div",{},[el("h3",{text:"🌅 การจองพรุ่งนี้ · "+thDate(TMR)}),el("small",{text:tmr.length?tmr.length+" รายการ · กดปุ่มด้านขวาเพื่อส่งสรุปเข้ากลุ่ม LINE":"ยังไม่มีการจองสำหรับพรุ่งนี้"})]),tmr.length?shareBtns(()=>tmrSummary(tmr,TMR),"sum"):null]),
+          tmr.length?el("div",{className:"vgrid"},tmr.map(r=>el("div",{className:"vc next"+(NEWVR.has(String(r.id))?" isnew":"")},[vTop(r,(NEWVR.has(String(r.id))?"🆕 ":"")+impIc(r.imp)+" "+(r.imp||"ปกติ")),
+          el("div",{className:"vc-plr"},[el("b",{className:"vc-pl",text:"🚗 "+(r.plate||"ยังไม่ระบุทะเบียน")}),el("span",{className:"vc-ty2",text:r.type||""})]),...vBody(r),vDates(r),shareBtns(()=>carText(r,r.plate,r.type)),prBtn(r.id)]))):null]),
         el("div",{className:"ch wide"},[det]),
         card("ตารางการใช้รถ 7 วัน",el("div",{className:"tbl"},[grid]),"เริ่ม "+thDate(TRDATE),true)]
     }}}}});
