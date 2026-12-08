@@ -1034,6 +1034,7 @@ button.bd-i{font:inherit;text-align:left;cursor:pointer;grid-template-columns:au
 .vc.multi .vc-st{background:#1d2433}.vc-trips{display:grid;gap:6px}.vc-trip{border:1px solid var(--line);background:#fff;border-radius:10px;padding:6px 8px;display:grid;gap:1px}.vc-trip.clash{border-color:var(--red);background:#fff5f5}
 .vt-h{display:flex;justify-content:space-between;align-items:center;gap:6px}.vt-h b{font-size:13px;color:var(--char)}.vc-trip small{font-size:11.5px;color:var(--muted)}.vt-x{color:var(--red)!important;font-weight:600}
 .th-big.down{background:#f6f0e0;color:#7a5a12}
+.vc-pr{width:100%;justify-content:center;margin-top:8px;font-size:13.5px}.vc-trip .vc-pr{margin-top:6px;padding:4px 10px;font-size:12.5px}.trsyncbar{flex-basis:100%;display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:4px}.trsync{font-size:13px;color:var(--muted,#6b7280)}.trsync.err{color:#b42318}
 </style>
 </head>
 <body>
@@ -1603,7 +1604,7 @@ const tmin=t=>{const m=String(t||"").match(/(\d{1,2}):(\d{2})/);return m?(+m[1])
 function tripsBlock(list){const rng=r=>{const a=r.go.d<TRDATE?0:tmin(r.go.t),b=r.back.d>TRDATE?1440:tmin(r.back.t);return[a==null?0:a,b==null?1440:b]};
   const R=list.map(r=>({r,x:rng(r)}));R.forEach((a,i)=>a.clash=R.some((b,j)=>j!==i&&a.x[0]<b.x[1]&&b.x[0]<a.x[1]));
   return el("div",{className:"vc-trips"},R.map(({r,clash},i)=>el("div",{className:"vc-trip"+(clash?" clash":"")},[el("div",{className:"vt-h"},[el("b",{text:(i+1)+". "+(r.go.d===TRDATE?(r.go.t||"–"):thDate(r.go.d))+" – "+(r.back.d===TRDATE?(r.back.t||"–"):thDate(r.back.d))}),el("span",{className:"vc-vr",text:"VR# "+r.id})]),
-    el("small",{text:"📍 "+(r.prov||"–")+(r.dest?" · 🏢 "+r.dest:"")}),el("small",{text:"🙋 "+r.who+" · 🧑‍✈️ "+(r.drv||"ยังไม่ระบุ")}),clash?el("small",{className:"vt-x",text:"⚠️ เวลาทับกับงานอื่นของรถคันนี้"}):null])))}
+    el("small",{text:"📍 "+(r.prov||"–")+(r.dest?" · 🏢 "+r.dest:"")}),el("small",{text:"🙋 "+r.who+" · 🧑‍✈️ "+(r.drv||"ยังไม่ระบุ")}),clash?el("small",{className:"vt-x",text:"⚠️ เวลาทับกับงานอื่นของรถคันนี้"}):null,prBtn(r.id)])))}
 
 function vTop(r,badge){return el("div",{className:"vc-top"},[el("span",{className:"vc-vr big",text:"VR# "+r.id}),el("span",{className:"vc-st",text:badge})])}
 function vBody(r){const row=(ic,lbl,val,cls)=>val?el("div",{className:"vc-row"+(cls?" "+cls:"")},[el("span",{className:"vc-ic",text:ic}),el("span",{},[lbl?el("small",{text:lbl+" "}):null,el("b",{html:String(val).split(", ").map(n=>'<span class="nw">'+esc(n)+"</span>").join(", ")})])]):null;
@@ -1627,7 +1628,23 @@ function trDateBar(){
   const inp=el("input",{type:"date",id:"trDate",value:TRDATE});inp.onchange=()=>{if(inp.value){TRDATE=inp.value;trRepaint()}};
   return el("div",{className:"trbar"},[mk("‹ วันก่อน",()=>{TRDATE=plus(TRDATE,-1);trRepaint()}),inp,mk("วันถัดไป ›",()=>{TRDATE=plus(TRDATE,1);trRepaint()}),TRDATE!==TODAY?mk("วันนี้",()=>{TRDATE=TODAY;trRepaint()},"today"):null,
     el("span",{className:"trlbl",text:new Date(TRDATE+"T00:00:00").toLocaleDateString("th-TH",{weekday:"long",day:"numeric",month:"long",year:"numeric"})}),
-    shareBtns(trSummary,"sum")])}
+    shareBtns(trSummary,"sum"),trSyncLine()])}
+/* พิมพ์ใบกำกับขนส่งจาก VR# (Print_Report_Rev2 → PDF) */
+function prBtn(vr){if(!canCar()||!vr)return null;const b=el("button",{type:"button",className:"btn btn-line vc-pr",text:"🖨️ พิมพ์ใบกำกับ"});b.onclick=e=>{e.stopPropagation();trPrint(vr)};return b}
+async function trPrint(vr){const w=window.open("","_blank");
+  const page=(body)=>{if(!w)return;w.document.open();w.document.write('<!doctype html><meta name="viewport" content="width=device-width,initial-scale=1"><title>ใบกำกับขนส่ง VR# '+esc(vr)+'</title><body style="margin:0;font-family:sans-serif;background:#525659">'+body+'</body>');w.document.close()};
+  page('<p style="color:#fff;padding:24px">กำลังสร้างใบกำกับ VR# '+esc(vr)+' …</p>');toast("กำลังสร้างใบกำกับ VR# "+vr+"…");
+  try{const r=await run("printTransport",vr),data="data:application/pdf;base64,"+r.b64;
+    const bin=atob(r.b64),a=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)a[i]=bin.charCodeAt(i);const url=URL.createObjectURL(new Blob([a],{type:"application/pdf"}));
+    if(w){page('<div style="background:#1d2433;color:#fff;padding:10px 14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap"><b style="flex:1">🖨️ ใบกำกับขนส่ง VR# '+esc(vr)+'</b><a href="'+data+'" download="'+esc(r.name)+'" style="background:#d71920;color:#fff;padding:8px 14px;border-radius:8px;text-decoration:none;font-weight:600">⬇️ ดาวน์โหลด PDF</a></div><iframe src="'+url+'" style="border:0;width:100%;height:calc(100vh - 56px)"></iframe>')}
+    else{const l=el("a",{href:data,download:r.name});document.body.append(l);l.click();l.remove()}
+    toast("สร้างใบกำกับแล้ว กด Ctrl+P หรือไอคอนเครื่องพิมพ์เพื่อพิมพ์")}
+  catch(x){if(w)w.close();toast("พิมพ์ไม่สำเร็จ: "+lgMsg(x))}}
+function trSyncLine(){if(!canCar())return null;const s=COMP&&COMP.trSync;const t=s&&s.at?new Date(s.at).toLocaleString("th-TH",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"}):"";
+  const lbl=el("span",{className:"trsync"+(s&&s.err?" err":""),text:s?(s.err?"⚠️ ดึงจาก Airtable ไม่สำเร็จ: "+s.err:"🔄 ดึงจาก Airtable ล่าสุด "+t+(s.added?" · เพิ่ม "+s.added+" รายการ":"")):"🔄 ยังไม่ได้เปิดดึงข้อมูลจาก Airtable"});
+  const b=el("button",{type:"button",className:"btn btn-line",text:"ดึงตอนนี้"});b.onclick=async()=>{b.disabled=true;b.textContent="กำลังดึง…";
+    try{const r=await run("syncAirtableNow");COMP.trSync=r.info;toast(r.added?"เพิ่ม "+r.added+" รายการจาก Airtable":"ไม่มีรายการใหม่");await loadCompany();if(COMP&&COMP.trA){D.trA=COMP.trA;D.flV=COMP.flV||D.flV}}catch(x){toast("ดึงไม่สำเร็จ: "+lgMsg(x))}finally{b.disabled=false;b.textContent="ดึงตอนนี้";trRepaint()}};
+  return el("div",{className:"trsyncbar"},[lbl,b])}
 function trSummary(){const d=new Date(TRDATE+"T00:00:00").toLocaleDateString("th-TH",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
   return["🚗 สรุปรถบริษัท "+d,"ออกใช้งาน "+TRTXT.length+" รายการ · ว่าง "+TRFREE.length+" คัน","",...TRTXT.map((t,i)=>(i+1)+") "+t+"\n"),TRFREE.length?"✅ รถว่าง: "+TRFREE.join(", "):"",TRDOWN.length?"🔧 ซ่อม/ไม่พร้อม: "+TRDOWN.join(", "):""].join("\n").trim()}
 function tm(x){return x?(x.d===TRDATE?"":thDate(x.d)+" ")+(x.t||""):"–"}
@@ -1674,10 +1691,10 @@ Object.assign(DASH,{"transport":{q:["trA"],calc(){
           total>1?el("div",{className:"vc-bar",title:"วันนี้เป็นวันที่ "+done+" จาก "+total+" วัน",html:'<i style="width:'+Math.min(100,done/total*100)+'%"></i>'}):null,
           vDates(r),
           list.length>1?el("small",{className:"vc-more",text:"+ อีก "+(list.length-1)+" รายการวันนี้"}):null,
-          shareBtns(()=>carText(r,v.plate,v.type||r.type))]);
+          shareBtns(()=>carText(r,v.plate,v.type||r.type)),prBtn(r.id)]);
         list.forEach(x=>TRTXT.push(carText(x,v.plate,v.type||x.type)));
         cardsV.push(c)});
-      noPlate.forEach(r=>cardsV.push(el("div",{className:"vc wait"},[vTop(r,"รอจัดรถ"),el("div",{className:"vc-plr"},[el("b",{className:"vc-pl",text:"🚗 ยังไม่ระบุทะเบียน"}),el("span",{className:"vc-ty2",text:r.type||""})]),...vBody(r),vDates(r),shareBtns(()=>carText(r,"",r.type))])));noPlate.forEach(r=>TRTXT.push(carText(r,"",r.type)));
+      noPlate.forEach(r=>cardsV.push(el("div",{className:"vc wait"},[vTop(r,"รอจัดรถ"),el("div",{className:"vc-plr"},[el("b",{className:"vc-pl",text:"🚗 ยังไม่ระบุทะเบียน"}),el("span",{className:"vc-ty2",text:r.type||""})]),...vBody(r),vDates(r),shareBtns(()=>carText(r,"",r.type)),prBtn(r.id)])));noPlate.forEach(r=>TRTXT.push(carText(r,"",r.type)));
       const headline=el("div",{className:"trhead"},[el("div",{className:"th-big",html:'<b>'+usedPl.size+'</b><span>คันออกไปใช้งาน</span>'}),el("div",{className:"th-big free",html:'<b>'+free.length+'</b><span>คันว่างอยู่</span>'}),downV.length?el("div",{className:"th-big down",html:'<b>'+downV.length+'</b><span>คันซ่อม/ไม่พร้อม</span>'}):null,
         el("div",{className:"th-big dark",html:'<b>'+multi.length+'</b><span>คันไปหลายวัน</span>'}),noPlate.length?el("div",{className:"th-big warn",html:'<b>'+noPlate.length+'</b><span>รายการรอจัดรถ</span>'}):null]);
       const det=el("details",{className:"trdet"},[el("summary",{text:"ดูรายละเอียดแบบตาราง"}),table(["ทะเบียน","ประเภท","สถานะ","ผู้ใช้","ลูกค้า / ปลายทาง","ไป","คืน","งาน"],trows,"ไม่มีข้อมูลรถ")]);
