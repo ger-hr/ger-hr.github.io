@@ -2410,12 +2410,12 @@ var ORG_READY=false;
 /* ===== รับทราบผังองค์กร ===== */
 var ACK=null,ACK_BUSY=false;
 const ackFmt=a=>a?thDate(a.slice(0,10))+" "+a.slice(11,16)+" น.":"";
-const ackNeed=()=>ORG_READY&&!PREVIEW&&COMP&&COMP.orgAck&&ME&&ME.empId&&!ME.guest;
+const ackNeed=()=>!!(ORG_READY&&COMP&&COMP.orgAck&&ME&&!ME.guest&&(PREVIEW||ME.empId));
 function orgAckPill(){if(!ackNeed()||COMP.orgAck.mine)return null;
   const b=el("button",{type:"button",className:"bd-pill ack-pill"},[el("span",{className:"bd-pi",text:"📋"}),el("span",{className:"bd-pt"},[el("b",{text:"กรุณารับทราบผังองค์กร"}),el("small",{text:"ดูผังองค์กร แล้วกดปุ่ม “รับทราบ” ด้านบน"})]),el("span",{className:"bd-go",text:"›"})]);
   b.onclick=()=>go("org");return b}
 function ackRefresh(){try{paintWelcome()}catch{}}
-function orgAckConfirm(){const oa=COMP.orgAck,ov=el("div",{className:"fbov"}),c=el("div",{className:"fbcard",style:"max-width:460px"});ov.append(c);ov.onclick=e=>{if(e.target===ov)ov.remove()};
+function orgAckConfirm(){if(PREVIEW){toast("โหมดดูมุมมอง: ปุ่มนี้ใช้ได้จริงเมื่อพนักงานเข้าระบบด้วยรหัสของตัวเอง (ไม่บันทึกในนามผู้ดูแล)");return}const oa=COMP.orgAck,ov=el("div",{className:"fbov"}),c=el("div",{className:"fbcard",style:"max-width:460px"});ov.append(c);ov.onclick=e=>{if(e.target===ov)ov.remove()};
   const ok=el("button",{type:"button",className:"lg-btn",text:"✅ ยืนยัน รับทราบผังองค์กร"});
   ok.onclick=async()=>{if(ACK_BUSY)return;ACK_BUSY=true;ok.disabled=true;ok.textContent="กำลังบันทึก…";
     try{COMP.orgAck=await run("ackOrg",(innerWidth<760?"มือถือ":"คอมพิวเตอร์")+" · "+navigator.userAgent.replace(/\s+/g," ").slice(0,90));ACK=null;ov.remove();toast("บันทึกการรับทราบแล้ว ขอบคุณครับ");paintOrg();ackRefresh()}
@@ -2429,7 +2429,7 @@ function paintOrgAckBar(box,hrv){const old=$("#orgAck");if(old)old.remove();if(!
   if(oa.mine)kids.push(el("span",{className:"ack-ok",text:"✅ คุณรับทราบผังองค์กรแล้ว · "+ackFmt(oa.mine)}));
   else{const b=el("button",{type:"button",className:"btn ack-btn",text:"✅ รับทราบผังองค์กร"});b.onclick=orgAckConfirm;
     kids.push(el("span",{className:"ack-ask"},[el("b",{text:"📋 กรุณาตรวจดูผังองค์กรด้านล่าง แล้วกดรับทราบ"}),el("small",{text:oa.round.label})]),b)}
-  if(hrv){const st=el("span",{className:"ack-hr",text:ACK?"👥 รับทราบแล้ว "+ACK.done+"/"+ACK.total+" คน":"👥 กำลังนับ…"});
+  if(hrv&&!PREVIEW){const st=el("span",{className:"ack-hr",text:ACK?"👥 รับทราบแล้ว "+ACK.done+"/"+ACK.total+" คน":"👥 กำลังนับ…"});
     const v=el("button",{type:"button",className:"btn btn-line",text:"ดูรายชื่อ"});v.onclick=orgAckList;kids.push(el("span",{className:"ack-hrw"},[st,v]));
     if(!ACK)run("getOrgAck").then(r=>{ACK=r;st.textContent="👥 รับทราบแล้ว "+r.done+"/"+r.total+" คน"}).catch(()=>{st.textContent="👥 นับไม่สำเร็จ"})}
   box.before(el("div",{id:"orgAck",className:"ack-bar"+(oa.mine?" done":"")},kids))}
