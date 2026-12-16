@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<title>GE Mileage</title>
+<meta name="description" content="GE Mileage — ระบบบันทึกเลขไมล์รถ">
+<meta name="theme-color" content="#0E2A6B">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="GE Mileage">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/ge-mileage.png">
+<link rel="apple-touch-icon" sizes="180x180" href="icons/ge-mileage-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+  html, body { margin: 0; height: 100%; background: #0E2A6B; }
+  iframe { position: fixed; inset: 0; width: 100%; height: 100%; border: 0; background: #EEF2F9; }
+  .boot { position: fixed; inset: 0; display: grid; place-items: center; color: #fff; font: 16px system-ui, sans-serif; }
+  .boot img { width: 96px; height: 96px; border-radius: 22px; display: block; margin: 0 auto 14px; }
+</style>
+</head>
+<body>
+<div class="boot" id="boot"><div><img src="icons/ge-mileage.png" alt="">กำลังเปิด GE Mileage…</div></div>
+<iframe id="app" title="GE Mileage" allow="clipboard-write; camera"></iframe>
+<script>
+  /* หน้าแอป GE Mileage: เปิดแอป Apps Script (Deployment แอปคนขับ) เต็มจอ
+     ไอคอนบนหน้าจอโทรศัพท์มาจากหน้านี้ และไม่มีแถบ "สร้างโดยผู้ใช้ Google Apps Script"
+     ลิงก์ที่ส่งให้คนขับมี ?a=mile&k=... (คัดลอกจากหน้าตั้งค่าในระบบ) ส่งต่อให้แอปตามเดิม */
+  var APP = 'https://script.google.com/macros/s/AKfycbwcnGxkYziIpIhtTsw1hwmFcqt-5C-0FYvHcNl5UEi8joCtzev486RlRrnX46kt2M0hsA/exec';
+  var q = location.search;
+  try { if (q) localStorage.setItem('ge_mile_q', q); else q = localStorage.getItem('ge_mile_q') || ''; } catch (e) {}
+  var f = document.getElementById('app');
+  f.onload = function () { document.getElementById('boot').style.display = 'none'; };
+  f.src = APP + (q || '?a=mile');
+</script>
+</body>
+</html>

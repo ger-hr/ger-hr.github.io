@@ -1,0 +1,12 @@
+{
+  "name": "GE Mileage",
+  "short_name": "GE Mileage",
+  "description": "ระบบบันทึกเลขไมล์รถ",
+  "display": "standalone",
+  "background_color": "#0E2A6B",
+  "theme_color": "#0E2A6B",
+  "icons": [
+    { "src": "icons/ge-mileage.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/ge-mileage-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
