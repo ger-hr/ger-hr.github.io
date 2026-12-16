@@ -18,6 +18,10 @@
   iframe { position: fixed; inset: 0; width: 100%; height: 100%; border: 0; background: #EEF2F9; }
   .boot { position: fixed; inset: 0; display: grid; place-items: center; color: #fff; font: 16px system-ui, sans-serif; }
   .boot img { width: 96px; height: 96px; border-radius: 22px; display: block; margin: 0 auto 14px; }
+  .first { text-align: center; padding: 24px; max-width: 320px; line-height: 1.6; }
+  .first > b { display: block; font-size: 22px; margin-bottom: 8px; }
+  .first p { margin: 0 0 12px; font-size: 17px; }
+  .first small { color: #C9D5F2; font-size: 14px; }
 </style>
 </head>
 <body>
@@ -31,8 +35,13 @@
   var q = /[?&]k=/.test(location.search) ? location.search : '';   /* จำเฉพาะลิงก์แอปที่มีรหัส (k) */
   try { if (q) localStorage.setItem('ge_mile_q', q); else q = localStorage.getItem('ge_mile_q') || ''; } catch (e) {}
   var f = document.getElementById('app');
-  f.onload = function () { document.getElementById('boot').style.display = 'none'; };
-  f.src = APP + (q || '?a=mile');
+  if (!q) {   /* ยังไม่เคยเปิดจากลิงก์ของ HR บนเครื่องนี้ */
+    f.style.display = 'none';
+    document.getElementById('boot').innerHTML = '<div class="first"><img src="icons/ge-mileage.png" alt=""><b>GE Mileage</b><p>เปิดแอปครั้งแรกจาก<br><b>ลิงก์ที่ HR ส่งในกลุ่ม LINE</b></p><small>เปิดครั้งเดียว เครื่องนี้จะจำไว้<br>ครั้งต่อไปเปิดจากหน้านี้หรือไอคอนบนหน้าจอได้เลย</small></div>';
+  } else {
+    f.onload = function () { document.getElementById('boot').style.display = 'none'; };
+    f.src = APP + q;
+  }
 </script>
 </body>
 </html>
