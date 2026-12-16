@@ -28,7 +28,7 @@
      ไอคอนบนหน้าจอโทรศัพท์มาจากหน้านี้ และไม่มีแถบ "สร้างโดยผู้ใช้ Google Apps Script"
      ลิงก์ที่ส่งให้คนขับมี ?a=mile&k=... (คัดลอกจากหน้าตั้งค่าในระบบ) ส่งต่อให้แอปตามเดิม */
   var APP = 'https://script.google.com/macros/s/AKfycbwcnGxkYziIpIhtTsw1hwmFcqt-5C-0FYvHcNl5UEi8joCtzev486RlRrnX46kt2M0hsA/exec';
-  var q = location.search;
+  var q = /[?&]k=/.test(location.search) ? location.search : '';   /* จำเฉพาะลิงก์แอปที่มีรหัส (k) */
   try { if (q) localStorage.setItem('ge_mile_q', q); else q = localStorage.getItem('ge_mile_q') || ''; } catch (e) {}
   var f = document.getElementById('app');
   f.onload = function () { document.getElementById('boot').style.display = 'none'; };
