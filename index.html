@@ -2205,12 +2205,15 @@ function fxParticles(k){const st=FX_ST[k]||{},box=el("div",{className:"fx-par"})
   return box}
 let FX_BANNER0=null;
 function fxTopSize(){const L=document.getElementById("fxTop");if(!L)return;const h=document.querySelector(".hero"),d=document.querySelector(".hdr"),hh=d?d.offsetHeight:0,on=!!(h&&h.offsetHeight);let b=on?h.getBoundingClientRect().bottom+scrollY:hh;
+  const bn=document.querySelector(".hero .banner"),r=window.__fxR||0,tall=document.body.classList.contains("fx-tall")&&!matchMedia("(max-width:760px)").matches;
+  if(bn){if(tall&&on&&r){const want=Math.max(150,Math.round(document.documentElement.clientWidth/r-hh));if(bn.style.getPropertyValue("height")!==want+"px")bn.style.setProperty("height",want+"px","important")}else if(bn.style.getPropertyValue("height"))bn.style.removeProperty("height")}
+  if(on)b=h.getBoundingClientRect().bottom+scrollY;
   document.body.classList.toggle("fx-nohero",!on);L.style.setProperty("--fx-hh",hh+"px");L.style.height=Math.max(0,Math.round(b))+"px"}
 function fxTop(src){let L=document.getElementById("fxTop");document.body.classList.toggle("fx-full",!!src);
-  if(!src){if(L)L.remove();document.body.classList.remove("fx-tall","fx-nohero");return}
+  if(!src){if(L)L.remove();document.body.classList.remove("fx-tall","fx-nohero");const bn=document.querySelector(".hero .banner");if(bn)bn.style.removeProperty("height");return}
   if(!L){L=el("div",{id:"fxTop",className:"fx-top"});L.innerHTML='<i class="b"></i><i class="s"></i>';document.body.prepend(L)}
   L.querySelectorAll("i").forEach(i=>i.style.backgroundImage='url("'+src+'")');
-  const im=new Image();im.onload=()=>{document.body.classList.toggle("fx-tall",im.naturalWidth/im.naturalHeight<=4.2);fxTopSize()};im.src=src;
+  const im=new Image();im.onload=()=>{window.__fxR=im.naturalWidth/im.naturalHeight;document.body.classList.toggle("fx-tall",window.__fxR<=4.2);fxTopSize()};im.src=src;
   if(!window.__fxRO&&window.ResizeObserver){window.__fxRO=new ResizeObserver(()=>fxTopSize());[".hero",".hdr",".hero .banner"].forEach(q=>{const n=document.querySelector(q);if(n)window.__fxRO.observe(n)});
     addEventListener("resize",fxTopSize);addEventListener("scroll",()=>document.body.classList.toggle("fx-scrolled",scrollY>8),{passive:true})}
   fxTopSize();setTimeout(fxTopSize,300)}
