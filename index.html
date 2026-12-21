@@ -1617,6 +1617,9 @@ function carText(r,plate,type){return["🚗 "+(plate||"ยังไม่ระ�
 const CAR_ST=[["ซ่อมบำรุง","🔧"],["ไม่พร้อมใช้งาน","⛔"],["สำรองไว้","📌"],["อื่น ๆ","ℹ️"]];
 function carDown(v){const P=v.plate,m=(typeof COMP!=="undefined"&&COMP&&COMP.carSt||{})[P];
   if(m&&m.status&&(!m.until||m.until>=TRDATE))return{...m,src:"manual",ic:(CAR_ST.find(x=>x[0]===m.status)||["","ℹ️"])[1]};
+  const V2=D.trV||(typeof COMP!=="undefined"&&COMP&&COMP.trV)||[];
+  if(V2.length){const x=V2.find(x=>plateKey(x[0])===P),s=x?String(x[4]||"").trim():"";
+    if(s&&!/^พร้อม/.test(s))return{status:s,note:String(x[5]||"").trim(),until:"",src:"v2",ic:/ซ่อม/.test(s)?"🔧":/สำรอง/.test(s)?"📌":"⛔"};return null}
   const f=(D.flV||[]).find(x=>plateKey(x[1])===P),fs=f?String(f[16]||"").trim():"";
   if(fs&&/ซ่อม|ไม่พร้อม|เสีย|งดใช้/.test(fs))return{status:fs,note:"",until:"",src:"fleet",ic:"🔧"};return null}
 const canCar=()=>!!(typeof COMP!=="undefined"&&COMP&&COMP.canCar)&&!PREVIEW;
@@ -1647,7 +1650,9 @@ function trRows(){
 const onDay=(r,d)=>r.go.d<=d&&r.back.d>=d;
 function trVehicles(rows){
   const m=new Map();
-  (D.flV||[]).forEach(x=>{const p=plateKey(x[1]);if(p)m.set(p,{plate:p,type:(x[3]||"").trim(),fleet:true})});
+  const V2=D.trV||(typeof COMP!=="undefined"&&COMP&&COMP.trV)||[];
+  if(V2.length)V2.forEach(x=>{const p=plateKey(x[0]);if(p)m.set(p,{plate:p,type:(x[1]||"").trim(),fleet:true,v2:x})});
+  else(D.flV||[]).forEach(x=>{const p=plateKey(x[1]);if(p)m.set(p,{plate:p,type:(x[3]||"").trim(),fleet:true})});
   rows.forEach(r=>{if(r.plate&&!m.has(r.plate)&&r.go.d>=plus(TRDATE,-30))m.set(r.plate,{plate:r.plate,type:r.type,fleet:false})});
   return[...m.values()].sort((a,b)=>(b.fleet-a.fleet)||(/ส่วนตัว/.test(a.type)-/ส่วนตัว/.test(b.type))||a.type.localeCompare(b.type)||a.plate.localeCompare(b.plate));
 }
@@ -1694,13 +1699,13 @@ function trPrint(vr){const r=(D.trA||[]).find(x=>String(x[0]).trim()===String(vr
    '<div class="tp-line"><span>คำแนะนำ :</span><div></div></div><div class="tp-line sig"><span>ลงชื่อผู้ตรวจ :</span><div></div></div></div>';
   document.body.classList.add("trprinting");const done=()=>{document.body.classList.remove("trprinting");window.removeEventListener("afterprint",done)};
   window.addEventListener("afterprint",done);setTimeout(()=>{try{window.print()}catch(e){toast("สั่งพิมพ์ไม่ได้: "+e.message)}setTimeout(done,1500)},60)}
-function trSyncLine(){const s=COMP&&COMP.trSync,cc=canCar();const t=s&&s.at?new Date(s.at).toLocaleString("th-TH",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"}):"";
-  const lbl=cc?el("span",{className:"trsync"+(s&&s.err?" err":""),text:s?(s.err?"⚠️ ดึงจาก Airtable ไม่สำเร็จ: "+s.err:"🔄 ดึงจาก Airtable ล่าสุด "+t+(s.added?" · เพิ่ม "+s.added+" รายการ":"")+(s.calls!=null?" · ใช้ไป "+s.calls+" ครั้งเดือนนี้":"")):"🔄 ยังไม่ได้เปิดดึงข้อมูลจาก Airtable"}):el("span",{className:"trsync",text:"แสดงเฉพาะรถที่จัดแล้ว · อัปเดตทุก 30 นาที"});
-  const b=el("button",{type:"button",className:"btn btn-line",text:"🔄 รีเฟรช"});b.title="ดึงการจองล่าสุด และเคลียร์งานที่จบแล้วออก";
-  b.onclick=async()=>{b.disabled=true;b.textContent="กำลังรีเฟรช…";let added=0;
-    try{if(cc){try{const r=await run("syncAirtableNow");added=r.added||0}catch(x){toast("ดึงจาก Airtable ไม่สำเร็จ: "+lgMsg(x))}}
-      COMP=await run("getCompany",PREVIEW,true);if(COMP&&COMP.trA){D.trA=COMP.trA;D.flV=COMP.flV||D.flV}
-      toast(added?"รีเฟรชแล้ว · เพิ่ม "+added+" รายการใหม่":"รีเฟรชแล้ว ข้อมูลเป็นปัจจุบัน")}
+function trSyncLine(){const s=COMP&&COMP.trSrc,cc=canCar(),a=COMP&&COMP.trSync;const t=s&&s.at?new Date(s.at).toLocaleString("th-TH",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"}):"";
+  const v2=s&&s.src==="v2";
+  const lbl=el("span",{className:"trsync"+(s&&s.src==="legacy"?" err":""),text:(v2?"🚗 ข้อมูลจากระบบจองรถ GE Transport · อ่านล่าสุด "+t:s&&s.src==="legacy"?"⚠️ อ่านระบบจองรถไม่ได้ ใช้ข้อมูลสำรอง"+(cc&&s.err?": "+s.err:""):"🚗 ข้อมูลจากระบบจองรถ GE Transport")+(cc?"":" · แสดงเฉพาะรถที่จัดแล้ว")+(cc&&a&&a.err?" · ⚠️ ซิงก์ Airtable ไม่สำเร็จ":"")});
+  const b=el("button",{type:"button",className:"btn btn-line",text:"🔄 รีเฟรช"});b.title="อ่านการจองล่าสุดจากระบบจองรถ";
+  b.onclick=async()=>{b.disabled=true;b.textContent="กำลังรีเฟรช…";
+    try{COMP=await run("getCompany",PREVIEW,true);if(COMP&&COMP.trA){D.trA=COMP.trA;D.flV=COMP.flV||D.flV;D.trV=COMP.trV||D.trV}
+      toast("รีเฟรชแล้ว ข้อมูลเป็นปัจจุบัน")}
     catch(x){toast("รีเฟรชไม่สำเร็จ: "+lgMsg(x))}finally{b.disabled=false;b.textContent="🔄 รีเฟรช";trRepaint()}};
   return el("div",{className:"trsyncbar"},[lbl,b])}
 const thShort=o=>o&&o.d?thDate(o.d)+(o.t?" "+o.t:""):"–";
@@ -1785,7 +1790,7 @@ Object.assign(DASH,{"transport":{q:["trA"],calc(){
         const r=list[0];
         if(!r){const dn=carDown(v);const edit=canCar()?(()=>{const b=el("button",{type:"button",className:"vc-edit",text:dn?"✏️ แก้สถานะ":"⚙️ ตั้งสถานะ"});b.onclick=()=>carStatusForm(v);return b})():null;
           if(dn){cardsV.push(tag(el("div",{className:"vc down"},[el("div",{className:"vc-top"},[el("span"),el("span",{className:"vc-st",text:dn.ic+" "+dn.status})]),el("div",{className:"vc-plr"},[el("b",{className:"vc-pl",text:"🚗 "+v.plate}),el("span",{className:"vc-ty2",text:v.type||""})]),
-            dn.note?el("p",{className:"vc-dn",text:dn.note}):null,dn.until?el("small",{className:"vc-dn2",text:"📅 คาดว่าพร้อมใช้ "+thDate(dn.until)}):null,el("small",{className:"vc-dn2",text:dn.src==="fleet"?"ข้อมูลจาก GE Fleet Management":"ตั้งโดย "+(dn.by||"–")+(dn.at?" · "+dn.at:"")}),edit]),"down"));return}
+            dn.note?el("p",{className:"vc-dn",text:dn.note}):null,dn.until?el("small",{className:"vc-dn2",text:"📅 คาดว่าพร้อมใช้ "+thDate(dn.until)}):null,el("small",{className:"vc-dn2",text:dn.src==="v2"?"ข้อมูลจากระบบจองรถ GE Transport":dn.src==="fleet"?"ข้อมูลจาก GE Fleet Management":"ตั้งโดย "+(dn.by||"–")+(dn.at?" · "+dn.at:"")}),edit]),"down"));return}
           TRFREE.push(v.plate+(v.type?" ("+v.type+")":""));cardsV.push(tag(el("div",{className:"vc free"},[el("div",{className:"vc-top"},[el("span"),el("span",{className:"vc-st",text:"ว่าง"})]),el("div",{className:"vc-plr"},[el("b",{className:"vc-pl",text:"🚗 "+v.plate}),el("span",{className:"vc-ty2",text:v.type||""})]),el("p",{className:"vc-free",text:"✅ พร้อมใช้งาน"}),edit]),"free"));return}
         const total=daysTo(r.back.d)-daysTo(r.go.d)+1,done=daysTo(TRDATE)-daysTo(r.go.d)+1;
         const st=r.back.d>TRDATE?"ไม่อยู่ถึง "+thDate(r.back.d):r.go.d<TRDATE?"คืนวันนี้ "+(r.back.t||""):"กลับ "+(r.back.t||"วันนี้");
@@ -2077,7 +2082,8 @@ async function copyText(t){try{await navigator.clipboard.writeText(t);toast("ค
   const ta=el("textarea",{value:t,style:"position:fixed;top:-1000px;opacity:0"});document.body.append(ta);ta.select();let ok=false;try{ok=document.execCommand("copy")}catch{}ta.remove();
   toast(ok?"คัดลอกแล้ว วางในแชท LINE ได้เลย":"คัดลอกไม่ได้ ลองกดส่ง LINE แทน")}
 function lineShare(t){window.open("https://line.me/R/msg/text/?"+encodeURIComponent(t),"_blank")}
-function shareBtns(getText,cls){const c=el("button",{type:"button",className:"sbtn",title:"คัดลอกข้อความ",text:"📋 คัดลอก"});c.onclick=e=>{e.stopPropagation();copyText(getText())};
+function shareBtns(getText,cls,noLine){const c=el("button",{type:"button",className:"sbtn",title:"คัดลอกข้อความ",text:"📋 คัดลอก"});c.onclick=e=>{e.stopPropagation();copyText(getText())};
+  if(noLine)return el("div",{className:"sbtns"+(cls?" "+cls:"")},[c]);
   const l=el("button",{type:"button",className:"sbtn line",title:"ส่งทาง LINE",text:"LINE"});l.onclick=e=>{e.stopPropagation();lineShare(getText())};
   return el("div",{className:"sbtns"+(cls?" "+cls:"")},[c,l])}
 
@@ -2513,13 +2519,13 @@ function paintPhone(){
     el("div",{className:"pgrid"},arr.sort((a,b)=>pNameShort(a).localeCompare(pNameShort(b),"th")).map(p=>el("div",{className:"pcard"},[avatarOf(p),
       el("div",{className:"pinfo"},[el("b",{text:pNameShort(p)+(p.nick?" ("+p.nick+")":"")}),el("span",{text:p.pos?"💼 "+p.pos:""}),
         p.email&&/@/.test(p.email)?el("a",{className:"pl-mail",href:"mailto:"+p.email,title:p.email,text:"📧 "+p.email}):null,p.mobile?el("a",{className:"pl-tel",href:"tel:"+p.mobile.replace(/[^\d+]/g,""),text:"📱 "+p.mobile}):null,p.bd&&p.bd===TODAY.slice(5)?el("span",{className:"pl-bd",text:"🎂 วันนี้วันเกิด!"}):null]),
-      el("div",{className:"pside"},[el("div",{className:"pext"+(p.ext?"":" none")},[el("small",{text:"ต่อ"}),el("b",{text:p.ext||"–"})]),shareBtns(()=>phoneText(p),"mini")])])))])));
+      el("div",{className:"pside"},[el("div",{className:"pext"+(p.ext?"":" none")},[el("small",{text:"ต่อ"}),el("b",{text:p.ext||"–"})]),shareBtns(()=>phoneText(p),"mini",true)])])))])));
 }
 
 /* cars (uses the transport board) */
 function paintCars(){
   const box=$("#carsBody");if(!compGuard(box))return;
-  if(!D.trA&&COMP.trA)D.trA=COMP.trA;if(!D.flV&&COMP.flV)D.flV=COMP.flV;
+  if(!D.trA&&COMP.trA)D.trA=COMP.trA;if(!D.flV&&COMP.flV)D.flV=COMP.flV;if(!D.trV&&COMP.trV)D.trV=COMP.trV;
   if(!D.trA||!D.trA.length){box.replaceChildren(note("ยังอ่านข้อมูลการใช้รถไม่ได้",COMP.errors?.tr||""));return}
   try{const r=DASH.transport.calc();box.replaceChildren(el("div",{className:"charts"},r.full()))}catch(x){console.error(x);box.replaceChildren(note("รูปแบบข้อมูลการใช้รถไม่ตรงที่คาดไว้",""))}
 }
