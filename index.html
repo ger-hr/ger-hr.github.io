@@ -1122,7 +1122,7 @@ body.fx-full{--fx-pad:clamp(34px,4vw,58px)}
 .fx-top::after{content:"";position:absolute;left:0;right:0;bottom:0;height:calc(var(--fx-pad) + 30px);background:linear-gradient(180deg,transparent,var(--bg))}
 .fx-top .s{position:absolute;left:0;right:0;top:calc(var(--fx-hh,0px) - 18px);bottom:var(--fx-pad);background-size:cover;background-position:50% 100%;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 30px,#000 94%,transparent);mask-image:linear-gradient(180deg,transparent 0,#000 30px,#000 94%,transparent)}
 body.fx-tall .fx-top .s{top:0;background-position:50% 50%;-webkit-mask-image:linear-gradient(180deg,#000 94%,transparent);mask-image:linear-gradient(180deg,#000 94%,transparent)}
-body.fx-nohero .fx-top .s{top:0;bottom:0;-webkit-mask-image:none;mask-image:none}body.fx-nohero .fx-top::after{display:none}
+body.fx-nohero .fx-top .s{top:0;bottom:0;background-position:50% 4%;-webkit-mask-image:none;mask-image:none}body.fx-nohero .fx-top::after{display:none}
 body.fx-full .hdr{background:transparent;box-shadow:none;transition:background .25s,box-shadow .25s}
 body.fx-full.fx-scrolled .hdr{background:color-mix(in srgb,var(--surface) 90%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 1px 0 var(--line)}
 body.fx-full .hdr .brand2,body.fx-full .hdr .me{background:color-mix(in srgb,var(--surface) 84%,transparent);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-radius:16px;padding:6px 14px 6px 8px;box-shadow:0 6px 18px -12px rgba(0,0,0,.35)}
@@ -2224,7 +2224,7 @@ let FX_BANNER0=null;
 function fxTopSize(){const L=document.getElementById("fxTop");if(!L)return;const h=document.querySelector(".hero"),d=document.querySelector(".hdr"),hh=d?d.offsetHeight:0,on=!!(h&&h.offsetHeight);let b=on?h.getBoundingClientRect().bottom+scrollY:hh;
   const bn=document.querySelector(".hero .banner"),r=window.__fxR||0,tall=document.body.classList.contains("fx-tall")&&!matchMedia("(max-width:760px)").matches;
   const S=L.querySelector(".s"),W=document.documentElement.clientWidth;
-  if(bn){if(tall&&on&&r){const H=Math.round(Math.min(W/2.6,Math.max(380,innerHeight*.66),620)),want=Math.max(150,H-hh);
+  if(bn){if(tall&&on&&r){const H=Math.round(Math.min(W/2.6,Math.max(470,innerHeight*.66),620)),want=Math.max(150,H-hh);
       if(bn.style.getPropertyValue("height")!==want+"px")bn.style.setProperty("height",want+"px","important")}
     else if(bn.style.getPropertyValue("height"))bn.style.removeProperty("height")}
   if(on)b=h.getBoundingClientRect().bottom+scrollY;
