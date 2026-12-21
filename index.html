@@ -2260,8 +2260,8 @@ function fxHome(){const v=document.querySelector('.view[data-view="home"]');if(!
   const q=el("div",{className:"fxq-row"},[fxQ(FX_IC.cal,"ปฏิทินกิจกรรม","ดูปฏิทินกิจกรรมและวันสำคัญ",fxCalendar),
     fxQ(FX_IC.key,"สิทธิ์การใช้งานของคุณ",(n?n+" ระบบที่เข้าใช้ได้ · ":"")+"กดเพื่อดูรายละเอียด",()=>go("systems")),
     fxQ(FX_IC.gift,"กิจกรรมพิเศษ",t?"เนื่องในโอกาส"+t.name:"ข่าวและประกาศล่าสุด",()=>t?fxShow(t):go("news"))]);
-  const kids=[q];const c=fxCards();if(c)kids.push(c);box.replaceChildren(...kids);
-  if(FEST&&FEST._live&&!fxThTried&&(FEST.themes||[]).some(x=>x.art&&(!FXTH[x.key]||FXTH[x.key].v!==x.art))){fxThTried=true;
+  const adm=typeof ME!=="undefined"&&!!ME&&ME.role==="admin"&&!PREVIEW;const kids=[q];const c=adm?fxCards():null;if(c)kids.push(c);box.replaceChildren(...kids);
+  if(adm&&FEST&&FEST._live&&!fxThTried&&(FEST.themes||[]).some(x=>x.art&&(!FXTH[x.key]||FXTH[x.key].v!==x.art))){fxThTried=true;
     run("getFestThumbs").then(r=>{FXTH=r||{};try{localStorage.setItem("ge_fxth",JSON.stringify(FXTH))}catch(e){}fxHome()}).catch(()=>{})}}
 function fxCards(){const T=(FEST&&FEST.themes||[]).filter(t=>t.on);if(!T.length)return null;const cur=fxActive(TODAY);
   const L=T.map(t=>({t,n:fxNext(t,TODAY)})).filter(x=>x.n).sort((a,b)=>a.n.s.localeCompare(b.n.s));
