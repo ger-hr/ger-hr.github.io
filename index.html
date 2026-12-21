@@ -12,7 +12,6 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700;800&family=Kaushan+Script&family=IBM+Plex+Mono:wght@400&display=swap">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500&display=swap">
 <style>
 /* Layout: blue rail left (bottom bar on phones); sky hero with mascot, title and HQ photo; one row of system cards;
    news / quick menu / live HR numbers; detailed per-system dashboards; brand footer band */
@@ -1065,167 +1064,6 @@ button.th-big{border:0;cursor:pointer;text-align:left;font:inherit;transition:tr
 .vc-ret{width:100%;justify-content:center;margin-top:8px;background:#1f8a4c;color:#fff;border:0;font-size:13.5px;min-height:38px}.vc-ret:hover{background:#18723e}
 .trret{border-left:4px solid #1f8a4c}.vc.ret{background:#f3fbf6;border-color:#bfe3cc}.vc.ret .vc-st{background:#1f8a4c;color:#fff}.vc.ret.pend{background:#fffaf0;border:1.5px dashed #e0b24d}.vc.ret.pend .vc-st{background:#f3c94c;color:#3a2a00}
 .vc-act{display:flex;gap:8px;margin-top:auto;padding-top:8px}.vc-act>*{flex:1;justify-content:center;margin:0!important;min-height:38px}.vc-act .vc-pr{width:auto;font-size:13.5px}.vc-pr{width:100%;justify-content:center;margin-top:8px;font-size:13.5px}.vc-trip .vc-pr{margin-top:6px;padding:4px 10px;font-size:12.5px}.trsyncbar{flex-basis:100%;display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:4px}.trsync{font-size:13px;color:var(--muted,#6b7280)}.trsync.err{color:#b42318}
-
-/* ===== ธีมตามเทศกาล (เรียบหรู: เส้นทองบาง ลวดลายวาดเอง) ===== */
-[data-fest="newyear"]{--fx-bg1:#0b1628;--fx-bg2:#1b3159;--fx-gold:#d6b46e;--fx-ink:#f7f0e1;--fx-par:#f1d79a}
-[data-fest="christmas"]{--fx-bg1:#0a2619;--fx-bg2:#17452e;--fx-gold:#dcb96e;--fx-ink:#f7f1e3;--fx-par:#ffffff}
-[data-fest="yearend"]{--fx-bg1:#090e22;--fx-bg2:#24295b;--fx-gold:#e2c27c;--fx-ink:#f6f0e2;--fx-par:#f3dc9c}
-[data-fest="cny"]{--fx-bg1:#560a0f;--fx-bg2:#8d1a20;--fx-gold:#e4c172;--fx-ink:#fff5e3;--fx-par:#f3d27e}
-[data-fest="valentine"]{--fx-bg1:#3a0e21;--fx-bg2:#6b2040;--fx-gold:#ebbcab;--fx-ink:#fff1f1;--fx-par:#f4c3c9}
-[data-fest="women"]{--fx-bg1:#2a1140;--fx-bg2:#56307a;--fx-gold:#e7c8f2;--fx-ink:#fff8ff;--fx-par:#f1dcf8}
-[data-fest="songkran"]{--fx-bg1:#05313c;--fx-bg2:#0f5d6a;--fx-gold:#dcc78c;--fx-ink:#effaf9;--fx-par:#c4ecf1}
-[data-fest="labour"]{--fx-bg1:#0f2240;--fx-bg2:#234a7b;--fx-gold:#efc263;--fx-ink:#f7f4ec;--fx-par:#f5d48a}
-[data-fest="environment"]{--fx-bg1:#0e2c1c;--fx-bg2:#1f5a35;--fx-gold:#cfe3a2;--fx-ink:#f3faef;--fx-par:#d9f0b8}
-[data-fest="loykrathong"]{--fx-bg1:#0d1331;--fx-bg2:#252f68;--fx-gold:#e8c87d;--fx-ink:#f6f1e5;--fx-par:#ffd98c}
-[data-fest="mother"]{--fx-bg1:#0e284b;--fx-bg2:#1f4f8b;--fx-gold:#cfe2f8;--fx-ink:#ffffff;--fx-par:#e3efff}
-[data-fest="father"],[data-fest="king"]{--fx-bg1:#382a04;--fx-bg2:#6c520c;--fx-gold:#f2d46e;--fx-ink:#fffaf0;--fx-par:#ffe9a0}
-[data-fest="navamin"]{--fx-bg1:#141414;--fx-bg2:#2a2a2a;--fx-gold:#d9d4c7;--fx-ink:#ffffff;--fx-par:#ffffff}
-.fx-band{position:relative;overflow:hidden;background:linear-gradient(90deg,var(--fx-bg1),var(--fx-bg2) 50%,var(--fx-bg1));color:var(--fx-ink);
-  border-top:1px solid color-mix(in srgb,var(--fx-gold) 60%,transparent);border-bottom:1px solid color-mix(in srgb,var(--fx-gold) 60%,transparent)}
-.fx-band::before{content:"";position:absolute;inset:4px 0;border-top:1px solid color-mix(in srgb,var(--fx-gold) 22%,transparent);border-bottom:1px solid color-mix(in srgb,var(--fx-gold) 22%,transparent);pointer-events:none}
-.fx-band::after{content:"";position:absolute;inset:0;background:radial-gradient(60% 140% at 50% 50%,color-mix(in srgb,var(--fx-gold) 16%,transparent),transparent 70%);pointer-events:none}
-.fx-in{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;gap:18px;padding:13px 20px;max-width:1240px;margin:0 auto}
-.fx-rule{flex:1;max-width:280px;height:1px;background:linear-gradient(90deg,transparent,var(--fx-gold));position:relative}
-.fx-rule.r{background:linear-gradient(90deg,var(--fx-gold),transparent)}
-.fx-rule::after{content:"";position:absolute;top:-3px;width:7px;height:7px;transform:rotate(45deg);background:var(--fx-gold)}
-.fx-rule.l::after{right:-4px}.fx-rule.r::after{left:-4px}
-.fx-orn{width:42px;height:42px;color:var(--fx-gold);flex:none;display:grid;place-items:center}
-.fx-orn.r{transform:scaleX(-1)}.fx-orn svg{width:100%;height:100%;overflow:visible}
-.fx-tx{display:grid;text-align:center;line-height:1.3;min-width:0}
-.fx-tx b{font-family:var(--f-display);font-weight:500;font-size:clamp(15px,1.55vw,21px);letter-spacing:.05em;color:var(--fx-ink)}
-.fx-tx i{font-family:"Cormorant Garamond",Georgia,"Times New Roman",serif;font-style:italic;font-weight:500;font-size:clamp(14px,1.3vw,19px);letter-spacing:.09em;
-  background:linear-gradient(100deg,var(--fx-gold) 35%,#fffaf0 50%,var(--fx-gold) 65%);background-size:260% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:fxsheen 7s linear infinite}
-.fx-tx i.w{font-family:var(--f-body);font-style:normal;font-size:clamp(13px,1.05vw,15px);letter-spacing:.02em;background:none;color:var(--fx-gold);animation:none}
-[data-fest="navamin"] .fx-tx i{animation:none;background:none;color:var(--fx-gold)}
-@keyframes fxsheen{from{background-position:130% 0}to{background-position:-130% 0}}
-.bwrap .fx-fade{position:absolute;left:0;right:0;bottom:0;height:22%;background:linear-gradient(transparent,color-mix(in srgb,var(--fx-bg1) 38%,transparent));pointer-events:none;z-index:2}
-.fx-par{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:3}
-.fx-p{position:absolute;display:block;color:var(--fx-par);background:var(--fx-par);opacity:0}
-.fx-p.spark{width:var(--s);height:var(--s);clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%);animation:fxtw var(--d) ease-in-out var(--w) infinite}
-.fx-p.glow{width:var(--s);height:var(--s);border-radius:50%;box-shadow:0 0 10px 3px color-mix(in srgb,var(--fx-par) 70%,transparent);animation:fxrise var(--d) linear var(--w) infinite}
-.fx-p.heart{background:none;font-size:var(--s);line-height:1;animation:fxrise var(--d) linear var(--w) infinite}
-.fx-p.drop{width:calc(var(--s)*.7);height:var(--s);border-radius:50% 50% 50% 50%/62% 62% 38% 38%;background:linear-gradient(color-mix(in srgb,var(--fx-par) 30%,transparent),var(--fx-par));animation:fxfall var(--d) linear var(--w) infinite}
-.fx-p.snow{width:var(--s);height:var(--s);border-radius:50%;box-shadow:0 0 6px rgba(255,255,255,.8);animation:fxfall var(--d) linear var(--w) infinite}
-@keyframes fxtw{0%,100%{opacity:0;transform:scale(.4) rotate(0)}50%{opacity:.95;transform:scale(1) rotate(45deg)}}
-@keyframes fxrise{0%{opacity:0;transform:translateY(0)}15%{opacity:.85}85%{opacity:.6}100%{opacity:0;transform:translateY(-260%) translateX(10px)}}
-@keyframes fxfall{0%{opacity:0;transform:translateY(-120%)}15%{opacity:.8}100%{opacity:0;transform:translateY(520%) translateX(14px)}}
-body[data-fest] .navbar{border-bottom:2px solid transparent;border-image:linear-gradient(90deg,transparent,var(--fx-gold) 30%,var(--fx-gold) 70%,transparent) 1}
-/* การ์ดลัด 3 ใบ (ซ้อนขอบล่างแบนเนอร์) */
-#fxHome{display:grid;gap:22px}
-.fxq-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;position:relative;z-index:4;margin-top:-58px}
-.hero.compact~main #fxHome .fxq-row{margin-top:0}
-.hero:has(.fx-band)~main #fxHome .fxq-row{margin-top:0}
-/* festival full-top: festival art runs behind header + menu + banner */
-body.fx-full{--fx-pad:clamp(34px,4vw,58px)}
-.fx-top{position:absolute;left:0;top:0;width:100%;height:0;overflow:hidden;pointer-events:none;z-index:0}
-.fx-top .b{position:absolute;inset:-60px;background-size:cover;background-position:50% 60%;filter:blur(30px) saturate(1.3);transform:scale(1.08)}
-.fx-top::after{content:"";position:absolute;left:0;right:0;bottom:0;height:calc(var(--fx-pad) + 30px);background:linear-gradient(180deg,transparent,var(--bg))}
-.fx-top .s{position:absolute;left:0;right:0;top:calc(var(--fx-hh,0px) - 18px);bottom:var(--fx-pad);background-size:cover;background-position:50% 100%;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 30px,#000 94%,transparent);mask-image:linear-gradient(180deg,transparent 0,#000 30px,#000 94%,transparent)}
-body.fx-tall .fx-top .s{top:0;background-position:50% 50%;-webkit-mask-image:linear-gradient(180deg,#000 94%,transparent);mask-image:linear-gradient(180deg,#000 94%,transparent)}
-body.fx-nohero .fx-top .s{top:0;bottom:0;background-position:50% 4%;-webkit-mask-image:none;mask-image:none}body.fx-nohero .fx-top::after{display:none}
-body.fx-full .hdr{background:transparent;box-shadow:none;transition:background .25s,box-shadow .25s}
-body.fx-full.fx-scrolled .hdr{background:color-mix(in srgb,var(--surface) 90%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 1px 0 var(--line)}
-body.fx-full .hdr .brand2,body.fx-full .hdr .me{background:color-mix(in srgb,var(--surface) 84%,transparent);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-radius:16px;padding:6px 14px 6px 8px;box-shadow:0 6px 18px -12px rgba(0,0,0,.35)}
-body.fx-full .hdr .search{background:color-mix(in srgb,var(--surface) 90%,transparent);border-color:transparent;box-shadow:0 6px 18px -10px rgba(0,0,0,.3)}
-body.fx-full .navbar{background:color-mix(in srgb,var(--surface) 72%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-top-color:transparent}
-body.fx-full .hero{background:transparent;padding-bottom:var(--fx-pad)}
-body.fx-full .hero .bwrap{background:transparent}
-body.fx-full .hero .banner{opacity:0}
-body.fx-full[data-fest] .hero:not(:has(.fx-band))~main #fxHome .fxq-row{margin-top:calc(-1*var(--fx-pad) + 4px)}
-/* festival: dress quick cards + menu buttons */
-body.fx-full{--fx-orn:"\2726"}
-body.fx-full[data-fest="christmas"]{--fx-orn:"\2744"}body.fx-full[data-fest="valentine"],body.fx-full[data-fest="mother"]{--fx-orn:"\2665"}body.fx-full[data-fest="songkran"],body.fx-full[data-fest="environment"],body.fx-full[data-fest="women"],body.fx-full[data-fest="cny"]{--fx-orn:"\2740"}body.fx-full[data-fest="navamin"]{--fx-orn:none}
-body.fx-full .nv.home[aria-current="true"]{background:linear-gradient(135deg,var(--fx-acc,var(--red)),color-mix(in srgb,var(--fx-acc,var(--red)) 72%,#000));box-shadow:0 6px 16px -8px var(--fx-acc,var(--red))}
-body.fx-full .nv-sys .nv[aria-current="true"]{color:var(--fx-acc,var(--red));box-shadow:inset 0 -3px 0 var(--fx-acc,var(--red))}
-body.fx-full .navbar .nv:not(.home) svg{color:color-mix(in srgb,var(--fx-acc,var(--red)) 75%,var(--char))}
-body.fx-full #fxHome .fxq{position:relative;overflow:hidden;border-color:color-mix(in srgb,var(--fx-acc,var(--red)) 30%,var(--line))}
-body.fx-full #fxHome .fxq::before{content:"";position:absolute;inset:0;background:var(--fx-art) 50% 40%/cover;opacity:.2;pointer-events:none;-webkit-mask-image:linear-gradient(90deg,transparent 25%,#000 85%);mask-image:linear-gradient(90deg,transparent 25%,#000 85%)}
-body.fx-full #fxHome .fxq::after{content:var(--fx-orn);position:absolute;top:7px;right:12px;font-size:13px;line-height:1;color:var(--fx-acc,var(--red));opacity:.75;pointer-events:none}
-body.fx-full #fxHome .fxq>*{position:relative}
-body.fx-full #fxHome .fxq-i{color:var(--fx-acc,var(--red));background:color-mix(in srgb,var(--fx-acc,var(--red)) 13%,var(--surface));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--fx-acc,var(--red)) 45%,transparent)}
-body.fx-full #fxHome .fxq:hover{border-color:var(--fx-acc,var(--red))}
-body.fx-full .navbar .nv:not(.home) svg{color:var(--fx-acc,var(--red))}
-body.fx-full .navbar .nv:not(.home):hover{background:color-mix(in srgb,var(--fx-acc,var(--red)) 14%,transparent);border-radius:10px;color:color-mix(in srgb,var(--fx-acc,var(--red)) 60%,var(--char))}
-body.fx-full .nv.home[aria-current="true"]{position:relative}
-body.fx-full .nv.home[aria-current="true"]::after{content:var(--fx-orn);position:absolute;top:3px;right:7px;font-size:10px;line-height:1;color:#fff;opacity:.85}
-body.fx-full .navbar{border-bottom:2px solid transparent;border-image:linear-gradient(90deg,transparent,var(--fx-acc,var(--fx-gold)) 30%,var(--fx-acc,var(--fx-gold)) 70%,transparent) 1}
-@media (max-width:760px){.fx-top .s{display:none}body.fx-full .hero .banner{opacity:1}body.fx-full .hdr{background:color-mix(in srgb,var(--surface) 30%,transparent)}}
-.fxq{display:flex;align-items:center;gap:14px;text-align:left;font:inherit;color:var(--char);background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 18px;cursor:pointer;
-  box-shadow:0 14px 32px -18px rgba(13,27,62,.45),0 2px 6px rgba(13,27,62,.05);transition:border-color .15s,transform .15s}
-.fxq:hover{border-color:var(--fx-gold,var(--red));transform:translateY(-2px)}
-.fxq-i{width:46px;height:46px;border-radius:12px;flex:none;display:grid;place-items:center;color:var(--red);background:color-mix(in srgb,var(--red) 7%,var(--surface))}
-body[data-fest] .fxq-i{color:var(--fx-bg2);background:color-mix(in srgb,var(--fx-gold) 20%,var(--surface));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--fx-gold) 55%,transparent)}
-.fxq-i svg{width:26px;height:26px}
-.fxq-t{flex:1;min-width:0;display:grid;line-height:1.35}.fxq-t b{font-size:15.5px;font-weight:600}.fxq-t small{font-size:12.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.fxq-c{width:20px;height:20px;color:var(--muted);flex:none}.fxq-c svg{width:100%;height:100%}
-/* การ์ดเทศกาล */
-.fxc-h{display:flex;align-items:center;gap:12px;margin-bottom:12px}
-.fxc-h h3{margin:0;font-size:20px;font-weight:700;color:var(--char);border-left:4px solid var(--fx-gold,var(--red));padding-left:12px;line-height:1.2;flex:1}
-.fxc-more{font:inherit;font-size:14px;font-weight:600;border:0;background:none;color:var(--char);cursor:pointer;padding:6px 4px}
-.fxc-more:hover{color:var(--red)}
-.fxc-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
-.fxc-card{position:relative;overflow:hidden;aspect-ratio:2.25/1;border-radius:12px;border:1px solid color-mix(in srgb,var(--fx-gold) 55%,transparent);cursor:pointer;font:inherit;text-align:left;
-  background:radial-gradient(120% 140% at 85% 10%,color-mix(in srgb,var(--fx-gold) 22%,transparent),transparent 55%),linear-gradient(135deg,var(--fx-bg2),var(--fx-bg1));background-size:cover;background-position:center;color:var(--fx-ink);padding:0;
-  box-shadow:0 10px 24px -16px rgba(13,27,62,.6);transition:transform .2s,box-shadow .2s}
-.fxc-card:hover{transform:translateY(-3px);box-shadow:0 18px 30px -18px rgba(13,27,62,.7)}
-.fxc-card::before{content:"";position:absolute;inset:5px;border:1px solid color-mix(in srgb,var(--fx-gold) 30%,transparent);border-radius:8px;pointer-events:none}
-.fxc-card.img::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 30%,rgba(0,0,0,.62));pointer-events:none}
-.fxc-orn{position:absolute;right:-6px;top:-4px;width:74px;height:74px;color:var(--fx-gold);opacity:.5}.fxc-orn svg{width:100%;height:100%}
-.fxc-tx{position:absolute;left:16px;right:44px;bottom:12px;z-index:1;display:grid;line-height:1.25}
-.fxc-tx b{font-size:16.5px;font-weight:600;color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.35)}
-.fxc-tx i{font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-size:15px;letter-spacing:.05em;color:var(--fx-gold);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.fxc-tx small{font-size:11.5px;color:color-mix(in srgb,#fff 78%,transparent);margin-top:2px}
-.fxc-now{position:absolute;left:12px;top:11px;z-index:1;font-size:11px;font-weight:600;color:var(--fx-bg1);background:var(--fx-gold);border-radius:99px;padding:2px 10px}
-.fxc-play{position:absolute;right:10px;bottom:10px;z-index:1;width:28px;height:28px;color:var(--fx-bg2)}.fxc-play svg{width:100%;height:100%}
-/* หน้าต่างดูธีม / ปฏิทิน / จัดการ */
-.fxlb{max-width:760px;padding:0;overflow:hidden}.fxlb-pv{background:linear-gradient(90deg,var(--fx-bg1),var(--fx-bg2));min-height:70px;display:grid;align-items:center}
-.fxlb-pv img{display:block;width:100%;height:auto}.fxlb-b{padding:18px 22px 18px}.fxlb-b h3{margin:0;font-size:20px;color:var(--char)}
-.fxlb-d{margin:4px 0 0;color:var(--muted);font-size:13.5px}.fxlb-w{margin:10px 0 0;font-size:15px;color:var(--char)}
-.fxsub{margin:2px 0 14px;color:var(--muted);font-size:13.5px}
-.fxcal{max-width:560px}.fxcal h3,.fxadm h3{margin:0;font-size:20px;color:var(--char)}
-.fxcal-l{display:grid;gap:6px}
-.fxcal-r{display:flex;align-items:center;gap:12px;font:inherit;text-align:left;border:1px solid var(--line);background:#fff;border-radius:12px;padding:8px 12px;cursor:pointer;color:var(--char)}
-.fxcal-r:hover{border-color:var(--fx-gold)}
-.fxcal-d{width:46px;height:46px;border-radius:10px;display:grid;place-items:center;align-content:center;line-height:1;background:linear-gradient(135deg,var(--fx-bg2),var(--fx-bg1));color:var(--fx-ink);flex:none}
-.fxcal-d b{font-size:18px}.fxcal-d small{font-size:10.5px;color:var(--fx-gold);margin-top:2px}
-.fxcal-t{flex:1;display:grid;line-height:1.3;min-width:0}.fxcal-t b{font-size:14.5px}.fxcal-t small{font-size:12px;color:var(--muted)}
-.fxcal-c{font-size:12px;color:var(--muted);white-space:nowrap}.fxcal-c.now{color:var(--red);font-weight:600}
-.fxact{display:flex;gap:8px;justify-content:flex-end;margin-top:16px;flex-wrap:wrap}
-.fxadm{max-width:820px}
-.fxadm-s{display:grid;grid-template-columns:auto 1fr;gap:10px 18px;align-items:center;border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:14px;background:#fafbfc}
-.fxadm-now{display:grid;line-height:1.3;grid-row:span 2;padding-right:18px;border-right:1px solid var(--line);min-width:160px}.fxadm-now b{font-size:17px;color:var(--char)}.fxadm-now small{font-size:12px;color:var(--muted)}
-.fxadm-auto{display:flex;align-items:center;gap:8px;font-weight:600;font-size:14px;color:var(--char)}
-.fxadm-auto input,.fxsw-on input,.fxed-chk input{width:18px;height:18px;accent-color:var(--red)}
-.fxadm-man{display:grid;gap:6px}.fxadm-man small{color:var(--muted);font-size:12px}
-.fxadm-mr{display:flex;gap:8px;flex-wrap:wrap}.fxadm-mr select,.fxadm-mr input{font:inherit;font-size:14px;padding:7px 10px;border:1.5px solid var(--line);border-radius:10px;background:#fff;color:var(--char)}
-.fxadm-mr select{min-width:180px}
-.fxadm-l{display:grid;gap:6px;max-height:46vh;overflow:auto;padding-right:2px}
-.fxadm-r{display:flex;align-items:center;gap:12px;border:1px solid var(--line);border-radius:12px;padding:8px 10px}
-.fxadm-r.cur{border-color:var(--fx-gold,var(--red));box-shadow:inset 3px 0 0 var(--fx-gold,var(--red))}
-.fxadm-t{flex:1;min-width:0;display:grid;line-height:1.3}.fxadm-t b{font-size:14.5px;color:var(--char)}.fxadm-t small{font-size:12px;color:var(--muted)}
-.fxsw{width:64px;height:38px;border-radius:9px;flex:none;display:grid;place-items:center;background:linear-gradient(135deg,var(--fx-bg2),var(--fx-bg1));color:var(--fx-gold);background-size:cover;background-position:center;
-  box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--fx-gold) 55%,transparent)}
-.fxsw svg{width:26px;height:26px}
-.fxsw-on{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--char)}
-.fxed{display:grid;gap:12px}.fxf{display:grid;gap:5px;font-size:13.5px;font-weight:600;color:var(--char)}.fxf small{font-weight:400;color:var(--muted);font-size:12px}
-.fxf input,.fxf textarea{font:inherit;font-weight:400;font-size:14.5px;padding:9px 12px;border:1.5px solid var(--line);border-radius:10px;background:#fff;color:var(--char);width:100%;box-sizing:border-box}
-.fxed-2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.fxed-chk{display:flex;gap:18px;flex-wrap:wrap;font-size:13.5px;color:var(--char)}.fxed-chk label{display:flex;align-items:center;gap:7px}
-.fxed-img{border:1px dashed var(--line);border-radius:12px;overflow:hidden;min-height:70px;display:grid;place-items:center;background:#f6f7f9}
-.fxed-img img{display:block;width:100%;height:auto}.fxed-none{font-weight:400;font-size:13px;color:var(--muted);padding:16px}
-.fxed-ib{display:flex;gap:8px;flex-wrap:wrap}.fxup{position:relative;cursor:pointer}.fxup input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%}
-.fxpvbar{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:995;display:flex;align-items:center;gap:14px;background:#111827;color:#fff;border-radius:14px;padding:10px 12px 10px 18px;
-  box-shadow:0 18px 40px rgba(0,0,0,.35);font-size:14px;max-width:calc(100% - 24px)}
-/* แถบท้ายหน้า */
-.fxfoot{position:relative;height:118px;margin-top:34px;overflow:hidden;color:#fff;--w1:#1d2433;--w2:var(--red)}
-body[data-fest] .fxfoot{--w1:var(--fx-bg1);--w2:var(--fx-gold)}
-.fxfoot svg.wave{position:absolute;left:0;bottom:0;width:100%;height:100%}
-.fxfoot .fxft{position:absolute;left:0;right:0;bottom:16px;text-align:center;font-family:"Kaushan Script",var(--f-display),cursive;font-size:clamp(20px,2.2vw,28px);letter-spacing:.01em;display:flex;justify-content:center;align-items:center;gap:10px}
-.fxfoot .fxft svg{width:22px;height:22px}
-.fxfoot+.ftr{margin-top:0}
-@media (max-width:900px){.fxq-row{grid-template-columns:1fr;margin-top:0}.fxadm-s{grid-template-columns:1fr}.fxadm-now{grid-row:auto;border-right:0;padding-right:0}}
-@media (max-width:640px){.fx-rule{display:none}.fx-orn{width:30px;height:30px}.fx-in{gap:10px;padding:10px 12px}.fxed-2{grid-template-columns:1fr}.fxfoot{height:90px}}
-@media (prefers-reduced-motion:reduce){.fx-p{animation:none!important;opacity:.6}.fx-tx i{animation:none}}
 </style>
 </head>
 <body>
@@ -1266,7 +1104,6 @@ body[data-fest] .fxfoot{--w1:var(--fx-bg1);--w2:var(--fx-gold)}
           <button data-nav="help">ช่วยเหลือ</button>
           <button data-nav="settings">ตั้งค่า (แก้ไขลิงก์)</button>
           <button data-nav="perm" id="permItem" hidden>จัดการสิทธิ์ผู้ใช้</button>
-          <button id="festItem" type="button" hidden>ธีมเทศกาล</button>
           <button data-nav="feedback" id="fbItem" hidden>รีวิวระบบจากผู้ใช้</button>
           <button id="pvItem" type="button" hidden>ดูในมุมมองของ…</button>
           <button id="logoutItem" type="button">ออกจากระบบ</button>
@@ -2119,7 +1956,7 @@ async function loadDash(force){
   finally{loadingDash=false;paintDash();const t=Math.max(0,...Object.values(T));if(t)$("#lastUpd").textContent=new Date(t).toLocaleString("th-TH",{day:"numeric",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit"})+" น."}
 }
 $("#refresh").onclick=()=>{toast("กำลังดึงตัวเลขล่าสุด");loadDash(true)};
-function apply(d){ORG_READY=!!d.orgReady;DASHONLY=(d.links||[]).filter(l=>l.dashOnly);links=(d.links||[]).filter(l=>!l.dashOnly);news=d.news||[];quick=d.quick||[];if(d.fest){FEST={...d.fest,_live:true};fxSave();applyFest()}renderAll();try{fxHome()}catch(e){}}
+function apply(d){ORG_READY=!!d.orgReady;DASHONLY=(d.links||[]).filter(l=>l.dashOnly);links=(d.links||[]).filter(l=>!l.dashOnly);news=d.news||[];quick=d.quick||[];renderAll()}
 
 
 /* ===== top navigation + quick menu ===== */
@@ -2162,193 +1999,6 @@ $("#moreMenu").addEventListener("click",e=>{if(e.target.closest("button,a")){$("
 $("#toReports").onclick=()=>$("#reportsH").scrollIntoView({behavior:"smooth",block:"start"});
 
 let PREVIEW=null,REAL_ADMIN=false,POLL=0;const AV0=$("#avatar").innerHTML;const INTRO0=$("#intro").innerHTML;
-/* ===== ธีมตามเทศกาล (Seasonal Theme Management) =====
-   ธีมและวันที่เก็บในแท็บ FestThemes (ชีต Config) · การตั้งค่าเปิด/ปิด/เลือกเอง เก็บใน Script Properties: FEST
-   ภาพแบนเนอร์อัปโหลดโดยผู้ดูแลระบบ (เก็บใน Drive) · ลวดลายเส้นทองวาดเอง ไม่ใช้ภาพจากเว็บ */
-var FEST=null,FX_PV=null,FXART={},FXTH={},fxThTried=false;
-try{FEST=JSON.parse(localStorage.getItem("ge_fest2")||"null")}catch(e){}
-try{FXTH=JSON.parse(localStorage.getItem("ge_fxth")||"{}")||{}}catch(e){FXTH={}}
-const FX_SVG=p=>'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+p+'</svg>';
-const FX_GEAR=[0,45,90,135,180,225,270,315].map(a=>'<path d="M24 9.5v4" transform="rotate('+a+' 24 24)" stroke-width="3"/>').join("");
-const FX_ST={
-  newyear:{o:FX_SVG('<path d="M24 5v38M5.5 24h37M10.6 10.6l26.8 26.8M37.4 10.6 10.6 37.4"/><path d="M24 5l-2.6 3.4M24 5l2.6 3.4M24 43l-2.6-3.4M24 43l2.6-3.4M5.5 24l3.4-2.6M5.5 24l3.4 2.6M42.5 24l-3.4-2.6M42.5 24l-3.4 2.6"/><circle cx="24" cy="24" r="3"/>'),p:"spark",n:18},
-  christmas:{o:FX_SVG('<path d="M24 6.5 15.5 18h5L12 29h6L9.5 40h29L30 29h6l-8.5-11h5z"/><path d="M24 40v5M21 45h6"/><path d="M24 1.8l1.1 2.3 2.4.3-1.8 1.6.5 2.4-2.2-1.2-2.2 1.2.5-2.4-1.8-1.6 2.4-.3z"/><circle cx="20" cy="24" r=".9"/><circle cx="28" cy="33" r=".9"/><circle cx="25" cy="15" r=".9"/>'),p:"snow",n:22},
-  yearend:{o:FX_SVG('<path d="M14 5h20M14 43h20"/><path d="M16.5 5c0 9.5 15 12.5 15 19s-15 9.5-15 19M31.5 5c0 9.5-15 12.5-15 19s15 9.5 15 19"/><path d="M20 39.5c1.5-2.5 6.5-2.5 8 0"/><path d="M41 8v5M38.5 10.5h5M6 30v4M4 32h4"/>'),p:"spark",n:16},
-  cny:{o:FX_SVG('<path d="M24 2.5v5"/><rect x="17.5" y="7.5" width="13" height="3.2" rx="1"/><ellipse cx="24" cy="23" rx="12" ry="12.4"/><path d="M24 10.7c-6 3.4-6 21.2 0 24.6M24 10.7c6 3.4 6 21.2 0 24.6M12.5 19h23M12.5 27h23"/><rect x="17.5" y="35.3" width="13" height="3.2" rx="1"/><path d="M20.5 38.5v6M24 38.5v8M27.5 38.5v6"/>'),p:"spark",n:14},
-  valentine:{o:FX_SVG('<path d="M24 41S7.5 31 7.5 19.2a8.3 8.3 0 0 1 16.5-1.8 8.3 8.3 0 0 1 16.5 1.8C40.5 31 24 41 24 41z"/><path d="M24 34s-9-5.6-9-12a4.6 4.6 0 0 1 9-1.4 4.6 4.6 0 0 1 9 1.4c0 6.4-9 12-9 12z"/><path d="M40 6v5M37.5 8.5h5"/>'),p:"heart",n:12},
-  women:{o:FX_SVG('<circle cx="24" cy="17" r="10"/><path d="M24 27v16M18 37h12"/><path d="M24 11c-2.4 2-2.4 10 0 12 2.4-2 2.4-10 0-12zM18 17c2-2.4 10-2.4 12 0-2 2.4-10 2.4-12 0z"/>'),p:"spark",n:10},
-  songkran:{o:FX_SVG('<path d="M24 5c6.5 9.2 11 15.2 11 21a11 11 0 0 1-22 0c0-5.8 4.5-11.8 11-21z"/><path d="M18.6 27.5a5.6 5.6 0 0 0 5.4 5.4"/><path d="M5 43c3.2-1.6 6.4-1.6 9.6 0s6.4 1.6 9.6 0 6.4-1.6 9.6 0 6.4 1.6 9.2 0"/><circle cx="40" cy="10" r="1.4"/><circle cx="8" cy="14" r="1"/>'),p:"drop",n:16},
-  labour:{o:FX_SVG(FX_GEAR+'<circle cx="24" cy="24" r="10.5"/><circle cx="24" cy="24" r="4"/>'),p:"",n:0},
-  environment:{o:FX_SVG('<path d="M9 39C9 21 21 9.5 40 8.5 39 27 28 39 9 39z"/><path d="M9 39 30 18M16.5 31.5h8M21.5 26.5V19M27 21h6"/>'),p:"glow",n:10},
-  king:{o:FX_SVG('<path d="M15 41C7.5 34 6.8 20.5 14 11.5M33 41c7.5-7 8.2-20.5 1-29.5"/>'+[[11.2,33,-50],[9.2,26,-25],[9.6,19,0],[12,13,25]].map(([x,y,r])=>'<ellipse cx="'+x+'" cy="'+y+'" rx="1.8" ry="3.8" transform="rotate('+r+' '+x+' '+y+')"/><ellipse cx="'+(48-x)+'" cy="'+y+'" rx="1.8" ry="3.8" transform="rotate('+(-r)+' '+(48-x)+' '+y+')"/>').join("")+'<path d="M24 14l2.4 5 5.4.6-4 3.8 1.1 5.4L24 26l-4.9 2.8 1.1-5.4-4-3.8 5.4-.6z"/>'),p:"spark",n:8},
-  mother:{o:FX_SVG([0,72,144,216,288].map(a=>'<path d="M24 22c-4.2-3.4-5.4-9.6 0-14.5 5.4 4.9 4.2 11.1 0 14.5z" transform="rotate('+a+' 24 24)"/>').join("")+'<circle cx="24" cy="24" r="2.6"/><path d="M24 33v11M24 39c2.6-.4 4.6-1.8 5.6-4"/>'),p:"spark",n:8},
-  navamin:{o:FX_SVG('<path d="M24 21c-4.5-8.5-12-9.5-12.5-3.5-.3 4 4.6 5.6 12.5 3.5zM24 21c4.5-8.5 12-9.5 12.5-3.5.3 4-4.6 5.6-12.5 3.5z"/><path d="M24 21 15 43M24 21l9 22"/>'),p:"",n:0,solemn:1},
-  father:{o:FX_SVG([0,60,120,180,240,300].map(a=>'<path d="M24 23c-3-3.6-3.4-9 0-13 3.4 4 3 9.4 0 13z" transform="rotate('+a+' 24 24)"/>').join("")+'<circle cx="24" cy="24" r="2.4"/>'),p:"spark",n:8},
-  loykrathong:{o:FX_SVG('<circle cx="36" cy="9.5" r="5.5"/><path d="M24 23.5v-5.5"/><path d="M24 18c-1.6-1.8 1.4-3.2 0-6 2.6 1.6 2.4 4.4 0 6z"/><path d="M9.5 33.5c4.2 0 7.2-3.2 8.6-8.4 1.8 3.2 3.8 5 5.9 5s4.1-1.8 5.9-5c1.4 5.2 4.4 8.4 8.6 8.4"/><path d="M15 31.5c1.6-2 2.8-4.6 3.1-6.4M33 31.5c-1.6-2-2.8-4.6-3.1-6.4"/><path d="M7.5 33.5h33l-3.8 5.5H11.3z"/><path d="M5 44c3.2-1.4 6.4-1.4 9.6 0s6.4 1.4 9.6 0 6.4-1.4 9.6 0 6.4 1.4 9.2 0"/>'),p:"glow",n:12}
-};
-const FX_IC={
-  cal:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4M8 14h2M12 14h2M16 14h.5M8 17.5h2M12 17.5h2"/></svg>',
-  key:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7.5 3v5.5c0 4.6-3.2 8.3-7.5 9.5-4.3-1.2-7.5-4.9-7.5-9.5V6z"/><path d="m8.8 12.2 2.2 2.2 4.3-4.6"/></svg>',
-  gift:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="8.5" width="17" height="4" rx="1"/><path d="M5 12.5v8h14v-8M12 8.5v12M12 8.5C10.5 5 7 4.5 7 6.6 7 8.2 9.6 8.5 12 8.5zM12 8.5c1.5-3.5 5-4 5-1.9 0 1.6-2.6 1.9-5 1.9z"/></svg>',
-  chev:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg>',
-  play:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="rgba(255,255,255,.94)"/><path d="M10 8.2v7.6l6-3.8z" fill="currentColor"/></svg>'
-};
-const FX_MON=["ม.ค.","ก.พ.","มี.ค.","เม.ย.","พ.ค.","มิ.ย.","ก.ค.","ส.ค.","ก.ย.","ต.ค.","พ.ย.","ธ.ค."];
-const fxD=(d,noY)=>{const[y,m,dd]=d.split("-");return +dd+" "+FX_MON[+m-1]+(noY?"":" "+(+y+543))};
-const fxRange=n=>!n?"":n.s===n.e?fxD(n.s):n.s.slice(0,7)===n.e.slice(0,7)?(+n.s.slice(8))+"–"+fxD(n.e):fxD(n.s,n.s.slice(0,4)===n.e.slice(0,4))+" – "+fxD(n.e);
-const fxTok=(s,t)=>{const n=t&&t.start?fxNext(t,TODAY):null,y=+(n?n.s:TODAY).slice(0,4);return String(s||"").replace(/\{พ\.ศ\.\}/g,y+543).replace(/\{ค\.ศ\.\}/g,y)};
-const fxYearly=t=>t.yearly===true||t.yearly==="TRUE"||t.yearly==="true";
-function fxOn(t,d){if(!t||!t.on||!t.start||!t.end)return false;if(fxYearly(t)){const s=t.start.slice(5),e=t.end.slice(5),m=d.slice(5);return s<=e?m>=s&&m<=e:(m>=s||m<=e)}return d>=t.start&&d<=t.end}
-function fxSpan(t){let n=(new Date(t.end+"T00:00:00Z")-new Date(t.start+"T00:00:00Z"))/864e5;if(n<0)n+=365;return n}
-function fxNext(t,d){if(!t.start||!t.end)return null;if(!fxYearly(t))return t.end>=d?{s:t.start,e:t.end}:null;
-  const y=+d.slice(0,4);for(const yy of[y-1,y,y+1]){const s=yy+t.start.slice(4);let e=yy+t.end.slice(4);if(e<s)e=(yy+1)+t.end.slice(4);if(e>=d)return{s,e}}return null}
-function fxActive(d){if(!FEST)return null;const c=FEST.cfg||{},T=FEST.themes||[],live=!c.until||d<=c.until;
-  if(c.mode&&c.mode!=="auto"&&live){if(c.mode==="off")return null;const t=T.find(x=>x.key===c.mode);if(t)return t}
-  if(c.auto===false)return null;return T.filter(t=>fxOn(t,d)).sort((a,b)=>fxSpan(a)-fxSpan(b))[0]||null}
-function fxSave(){try{localStorage.setItem("ge_fest2",JSON.stringify(FEST))}catch(e){}}
-async function fxArt(t){if(t._artPv!==undefined)return t._artPv||null;if(!t.art)return null;const ck="ge_fxart_"+t.key;
-  if(FXART[t.key]&&FXART[t.key].v===t.art)return FXART[t.key].d;
-  try{const c=JSON.parse(localStorage.getItem(ck)||"null");if(c&&c.v===t.art){FXART[t.key]=c;return c.d}}catch(e){}
-  const d=await run("getFestArt",t.key);if(!d)return null;const o={v:t.art,d:d};FXART[t.key]=o;
-  try{Object.keys(localStorage).filter(k=>k.startsWith("ge_fxart_")&&k!==ck).forEach(k=>localStorage.removeItem(k));localStorage.setItem(ck,JSON.stringify(o))}catch(e){}
-  return d}
-function fxBand(t){const st=FX_ST[t.key]||{},b=el("div",{className:"fx-band",role:"note"});b.dataset.fest=t.key;
-  const sub=t.welcome?fxTok(t.welcome,t):fxTok(t.en,t);
-  b.innerHTML='<div class="fx-in"><span class="fx-rule l"></span><span class="fx-orn">'+(st.o||"")+'</span><div class="fx-tx"><b>'+esc(fxTok(t.th||t.name,t))+'</b>'+(sub?'<i'+(t.welcome?' class="w"':'')+'>'+esc(sub)+'</i>':'')+'</div><span class="fx-orn r">'+(st.o||"")+'</span><span class="fx-rule r"></span></div>';return b}
-function fxParticles(k){const st=FX_ST[k]||{},box=el("div",{className:"fx-par"});let s=7;const rnd=()=>(s=(s*9301+49297)%233280)/233280,p0=st.p;
-  for(let i=0;i<(st.n||0);i++){const p=el("span",{className:"fx-p "+p0});if(p0==="heart")p.textContent="♥";
-    const x=3+rnd()*94,y=p0==="spark"?6+rnd()*80:p0==="drop"||p0==="snow"?rnd()*30:60+rnd()*35,sz=p0==="spark"?7+rnd()*9:p0==="heart"?9+rnd()*7:p0==="drop"?8+rnd()*6:p0==="snow"?3+rnd()*4:4+rnd()*4;
-    p.style.cssText="left:"+x.toFixed(1)+"%;top:"+y.toFixed(1)+"%;--s:"+sz.toFixed(1)+"px;--d:"+(p0==="spark"?3+rnd()*3:7+rnd()*6).toFixed(1)+"s;--w:-"+(rnd()*8).toFixed(1)+"s";box.append(p)}
-  return box}
-let FX_BANNER0=null;
-function fxTopSize(){const L=document.getElementById("fxTop");if(!L)return;const h=document.querySelector(".hero"),d=document.querySelector(".hdr"),hh=d?d.offsetHeight:0,on=!!(h&&h.offsetHeight);let b=on?h.getBoundingClientRect().bottom+scrollY:hh;
-  const bn=document.querySelector(".hero .banner"),r=window.__fxR||0,tall=document.body.classList.contains("fx-tall")&&!matchMedia("(max-width:760px)").matches;
-  const S=L.querySelector(".s"),W=document.documentElement.clientWidth;
-  if(bn){if(tall&&on&&r){const H=Math.round(Math.min(W/2.6,Math.max(470,innerHeight*.66),620)),want=Math.max(150,H-hh);
-      if(bn.style.getPropertyValue("height")!==want+"px")bn.style.setProperty("height",want+"px","important")}
-    else if(bn.style.getPropertyValue("height"))bn.style.removeProperty("height")}
-  if(on)b=h.getBoundingClientRect().bottom+scrollY;
-  document.body.classList.toggle("fx-nohero",!on);L.style.setProperty("--fx-hh",hh+"px");L.style.height=Math.max(0,Math.round(b))+"px"}
-function fxTop(src){let L=document.getElementById("fxTop");document.body.classList.toggle("fx-full",!!src);
-  if(!src){if(L)L.remove();document.body.style.removeProperty("--fx-art");document.body.style.removeProperty("--fx-acc");document.body.classList.remove("fx-tall","fx-nohero");const bn=document.querySelector(".hero .banner");if(bn)bn.style.removeProperty("height");return}
-  if(!L){L=el("div",{id:"fxTop",className:"fx-top"});L.innerHTML='<i class="b"></i><i class="s"></i>';document.body.prepend(L)}
-  L.querySelectorAll("i").forEach(i=>i.style.backgroundImage='url("'+src+'")');document.body.style.setProperty("--fx-art",'url("'+src+'")');
-  const im=new Image();im.onload=()=>{window.__fxR=im.naturalWidth/im.naturalHeight;document.body.classList.toggle("fx-tall",window.__fxR<=4.2);
-    try{const c=document.createElement("canvas");c.width=16;c.height=8;const g=c.getContext("2d");g.drawImage(im,0,0,16,8);const d=g.getImageData(0,0,16,8).data,av=(x0,x1)=>{let r=0,gg=0,b=0,n=0;for(let y=0;y<8;y++)for(let x=x0;x<x1;x++){const i=(y*16+x)*4;r+=d[i];gg+=d[i+1];b+=d[i+2];n++}return"rgb("+[r,gg,b].map(v=>Math.round(v/n)).join(",")+")"};
-      L.style.setProperty("--fx-l",av(0,1));L.style.setProperty("--fx-m",av(0,16));L.style.setProperty("--fx-r",av(15,16));
-      let best=null,bs=-1;for(let i=0;i<d.length;i+=4){const r=d[i],g2=d[i+1],b=d[i+2],mx=Math.max(r,g2,b),mn=Math.min(r,g2,b),s=mx?(mx-mn)/mx:0,sc=s*(mx/255)*(mx>70&&mx<245?1:.3);if(sc>bs){bs=sc;best=[r,g2,b]}}
-      if(best){const f=Math.max(...best)>200?.82:1;document.body.style.setProperty("--fx-acc","rgb("+best.map(v=>Math.round(v*f)).join(",")+")")}}catch(e){}
-    fxTopSize()};im.src=src;
-  if(!window.__fxRO&&window.ResizeObserver){window.__fxRO=new ResizeObserver(()=>fxTopSize());[".hero",".hdr",".hero .banner"].forEach(q=>{const n=document.querySelector(q);if(n)window.__fxRO.observe(n)});
-    addEventListener("resize",fxTopSize);addEventListener("scroll",()=>document.body.classList.toggle("fx-scrolled",scrollY>8),{passive:true})}
-  fxTopSize();setTimeout(fxTopSize,300)}
-async function applyFest(){const t=FX_PV||fxActive(TODAY),wrap=document.querySelector(".hero .bwrap"),img=wrap&&wrap.querySelector(".banner");
-  if(img&&FX_BANNER0===null)FX_BANNER0=img.getAttribute("src");
-  let art=null;if(t){try{art=await fxArt(t)}catch(e){art=null}}
-  if((FX_PV||fxActive(TODAY))!==t)return;
-  document.querySelectorAll(".hero .fx-band,.hero .fx-par,.hero .fx-fade").forEach(n=>n.remove());
-  if(img){const want=art||FX_BANNER0;if(img.getAttribute("src")!==want)img.setAttribute("src",want)}
-  try{fxTop(t&&art?art:null)}catch(e){}
-  if(!t){delete document.body.dataset.fest}
-  else{document.body.dataset.fest=t.key;
-    if(wrap&&!art){wrap.append(el("div",{className:"fx-fade"}));if((FX_ST[t.key]||{}).p)wrap.append(fxParticles(t.key))}
-    if(wrap&&(!art||t.welcome))wrap.after(fxBand(t))}
-  fxHome();return t}
-function fxQ(ic,b,s,f){const x=el("button",{type:"button",className:"fxq"});x.innerHTML='<span class="fxq-i">'+ic+'</span><span class="fxq-t"><b>'+esc(b)+'</b><small>'+esc(s)+'</small></span><span class="fxq-c">'+FX_IC.chev+'</span>';x.onclick=f;return x}
-function fxHome(){const v=document.querySelector('.view[data-view="home"]');if(!v)return;let box=document.getElementById("fxHome");if(!box){box=el("div",{id:"fxHome"});v.prepend(box)}
-  const t=FX_PV||fxActive(TODAY),n=(typeof links!=="undefined"&&links)?links.length:0;
-  const q=el("div",{className:"fxq-row"},[fxQ(FX_IC.cal,"ปฏิทินกิจกรรม","ดูปฏิทินกิจกรรมและวันสำคัญ",fxCalendar),
-    fxQ(FX_IC.key,"สิทธิ์การใช้งานของคุณ",(n?n+" ระบบที่เข้าใช้ได้ · ":"")+"กดเพื่อดูรายละเอียด",()=>go("systems")),
-    fxQ(FX_IC.gift,"กิจกรรมพิเศษ",t?"เนื่องในโอกาส"+t.name:"ข่าวและประกาศล่าสุด",()=>t?fxShow(t):go("news"))]);
-  const adm=typeof ME!=="undefined"&&!!ME&&ME.role==="admin"&&!PREVIEW;const kids=[q];const c=adm?fxCards():null;if(c)kids.push(c);box.replaceChildren(...kids);
-  if(adm&&FEST&&FEST._live&&!fxThTried&&(FEST.themes||[]).some(x=>x.art&&(!FXTH[x.key]||FXTH[x.key].v!==x.art))){fxThTried=true;
-    run("getFestThumbs").then(r=>{FXTH=r||{};try{localStorage.setItem("ge_fxth",JSON.stringify(FXTH))}catch(e){}fxHome()}).catch(()=>{})}}
-function fxCards(){const T=(FEST&&FEST.themes||[]).filter(t=>t.on);if(!T.length)return null;const cur=fxActive(TODAY);
-  const L=T.map(t=>({t,n:fxNext(t,TODAY)})).filter(x=>x.n).sort((a,b)=>a.n.s.localeCompare(b.n.s));
-  if(cur){const i=L.findIndex(x=>x.t===cur);if(i>0)L.unshift(L.splice(i,1)[0])}
-  const all=!!fxCards.all,show=all?L:L.slice(0,5);
-  const more=el("button",{type:"button",className:"fxc-more",text:all?"ย่อลง ↑":"ดูทั้งหมด ("+L.length+") →"});more.onclick=()=>{fxCards.all=!all;fxHome()};
-  return el("section",{className:"fxc"},[el("div",{className:"fxc-h"},[el("h3",{text:"ธีมพิเศษตามเทศกาลและวันสำคัญ"}),more]),el("div",{className:"fxc-g"},show.map(({t,n})=>fxCard(t,n,t===cur)))])}
-function fxCard(t,n,cur){const th=FXTH[t.key]&&FXTH[t.key].v===t.art?FXTH[t.key].d:"",c=el("button",{type:"button",className:"fxc-card"+(th?" img":"")});c.dataset.fest=t.key;
-  if(th)c.style.backgroundImage="url("+th+")";
-  c.innerHTML=(th?"":'<span class="fxc-orn">'+((FX_ST[t.key]||{}).o||"")+'</span>')+'<span class="fxc-tx"><b>'+esc(t.name)+'</b><i>'+esc(fxTok(t.en,t))+'</i><small>'+esc(fxRange(n))+'</small></span>'+(cur?'<span class="fxc-now">กำลังแสดง</span>':'')+'<span class="fxc-play">'+FX_IC.play+'</span>';
-  c.onclick=()=>fxShow(t);return c}
-function fxDlg(cls){const ov=el("div",{className:"fbov"}),c=el("div",{className:"fbcard "+cls});ov.append(c);ov.onclick=e=>{if(e.target===ov)ov.remove()};document.body.append(ov);return{ov,c}}
-async function fxShow(t){const{ov,c}=fxDlg("fxlb"),n=fxNext(t,TODAY),pv=el("div",{className:"fxlb-pv"});pv.dataset.fest=t.key;pv.append(fxBand(t));
-  const x=el("button",{type:"button",className:"btn btn-line",text:"ปิด"});x.onclick=()=>ov.remove();
-  const act=[x];if(REAL_ADMIN&&!PREVIEW){const m=el("button",{type:"button",className:"btn btn-blue",text:"จัดการธีม"});m.onclick=()=>{ov.remove();festAdmin(t.key)};act.unshift(m)}
-  c.append(pv,el("div",{className:"fxlb-b"},[el("h3",{text:t.name}),el("p",{className:"fxlb-d",text:(n?fxRange(n):"")+(fxYearly(t)?" · ทุกปี":"")}),el("p",{className:"fxlb-w",text:t.welcome?fxTok(t.welcome,t):fxTok(t.th,t)}),el("div",{className:"fxact"},act)]));
-  if(t.art){try{const a=await fxArt(t);if(a)pv.replaceChildren(el("img",{src:a,alt:t.name}))}catch(e){}}}
-function fxCalendar(){const{ov,c}=fxDlg("fxcal"),T=(FEST&&FEST.themes||[]).filter(t=>t.on);
-  const L=T.map(t=>({t,n:fxNext(t,TODAY)})).filter(x=>x.n).sort((a,b)=>a.n.s.localeCompare(b.n.s));
-  const days=s=>Math.round((new Date(s+"T00:00:00")-new Date(TODAY+"T00:00:00"))/864e5);
-  const x=el("button",{type:"button",className:"btn btn-line",text:"ปิด"});x.onclick=()=>ov.remove();
-  c.append(el("h3",{text:"ปฏิทินกิจกรรมและวันสำคัญ"}),el("p",{className:"fxsub",text:"เรียงตามวันที่ใกล้ที่สุด · กดที่รายการเพื่อดูธีม"}),
-    el("div",{className:"fxcal-l"},L.map(({t,n})=>{const d=days(n.s),r=el("button",{type:"button",className:"fxcal-r"});r.dataset.fest=t.key;
-      r.innerHTML='<span class="fxcal-d"><b>'+(+n.s.slice(8))+'</b><small>'+FX_MON[+n.s.slice(5,7)-1]+'</small></span><span class="fxcal-t"><b>'+esc(t.name)+'</b><small>'+esc(fxRange(n))+'</small></span><span class="fxcal-c'+(d<=0?' now':'')+'">'+(d<=0?"วันนี้":"อีก "+d+" วัน")+'</span>';
-      r.onclick=()=>{ov.remove();fxShow(t)};return r})),el("div",{className:"fxact"},[x]))}
-/* ---------- ผู้ดูแลระบบ: จัดการธีม ---------- */
-function fxImg(file){return new Promise((res,rej)=>{const fr=new FileReader();fr.onerror=()=>rej(new Error("อ่านไฟล์ไม่ได้"));fr.onload=()=>{const im=new Image();im.onerror=()=>rej(new Error("เปิดไฟล์ภาพไม่ได้"));
-  im.onload=()=>{const mk=(w,q)=>{const s=Math.min(1,w/im.naturalWidth),cv=document.createElement("canvas");cv.width=Math.round(im.naturalWidth*s);cv.height=Math.round(im.naturalHeight*s);const g=cv.getContext("2d");g.fillStyle="#fff";g.fillRect(0,0,cv.width,cv.height);g.drawImage(im,0,0,cv.width,cv.height);return cv.toDataURL("image/jpeg",q)};
-    let th="";for(const[w,q]of[[960,.72],[800,.62],[640,.55],[480,.5]]){th=mk(w,q);if(th.length<46000)break}
-    res({full:mk(2000,.86),thumb:th,w:im.naturalWidth,h:im.naturalHeight})};im.src=fr.result};fr.readAsDataURL(file)})}
-function fxPvBar(t,back){let b=document.getElementById("fxPvBar");if(b)b.remove();b=el("div",{id:"fxPvBar",className:"fxpvbar"});
-  const r=el("button",{type:"button",className:"btn btn-blue",text:"กลับไปแก้ไข"});r.onclick=()=>{b.remove();FX_PV=null;applyFest();back()};
-  b.append(el("span",{text:"👁 กำลังดูตัวอย่างธีม “"+t.name+"” · ยังไม่เผยแพร่ พนักงานคนอื่นยังไม่เห็น"}),r);document.body.append(b)}
-function festAdmin(openKey){const{ov,c}=fxDlg("fxadm");const close=()=>{FX_PV=null;applyFest();ov.remove()};ov.onclick=e=>{if(e.target===ov)close()};
-  const busy=(b,on,txt)=>{b.disabled=on;if(txt)b.textContent=txt};
-  const done=r=>{FEST={...r,_live:true};fxSave();fxThTried=false;applyFest()};
-  const list=()=>{const cf=FEST&&FEST.cfg||{},T=FEST&&FEST.themes||[],cur=fxActive(TODAY);
-    const st=cf.mode&&cf.mode!=="auto"&&(!cf.until||TODAY<=cf.until)?(cf.mode==="off"?"ปิดธีมไว้":"ตั้งเอง")+(cf.until?" ถึง "+fxD(cf.until):""):cf.auto===false?"ปิดธีมอัตโนมัติ":"อัตโนมัติตามวันที่";
-    const autoChk=el("input",{type:"checkbox",checked:cf.auto!==false});
-    const sel=el("select",{},[el("option",{value:"",text:"— เลือกธีม —"}),el("option",{value:"off",text:"ปิดธีม (หน้าปกติ)"}),...T.map(t=>el("option",{value:t.key,text:t.name}))]);sel.value=cf.mode&&cf.mode!=="auto"?cf.mode:"";
-    const until=el("input",{type:"date",value:cf.until||""});
-    const use=el("button",{type:"button",className:"btn btn-blue",text:"ใช้ทันที"}),back=el("button",{type:"button",className:"btn btn-line",text:"กลับสู่อัตโนมัติ"});
-    const save=async(o,b)=>{const t0=b.textContent;busy(b,true,"กำลังบันทึก…");try{done(await run("setFest",o));toast("บันทึกแล้ว");list()}catch(x){toast("บันทึกไม่สำเร็จ: "+lgMsg(x));busy(b,false,t0)}};
-    autoChk.onchange=()=>save({auto:autoChk.checked,mode:cf.mode||"auto",until:cf.until||""},autoChk);
-    use.onclick=()=>{if(!sel.value){toast("เลือกธีมก่อน");return}save({auto:cf.auto!==false,mode:sel.value,until:until.value||""},use)};
-    back.onclick=()=>save({auto:cf.auto!==false,mode:"auto",until:""},back);
-    const rows=T.map(t=>{const n=fxNext(t,TODAY),th=FXTH[t.key]&&FXTH[t.key].v===t.art?FXTH[t.key].d:"";const sw=el("span",{className:"fxsw"+(th?" img":"")});sw.dataset.fest=t.key;
-      if(th)sw.style.backgroundImage="url("+th+")";else sw.innerHTML=(FX_ST[t.key]||{}).o||"";
-      const on=el("input",{type:"checkbox",checked:!!t.on,title:"เปิดใช้ธีมนี้"});on.onchange=async()=>{try{done(await run("saveFestTheme",{...t,on:on.checked}));toast(on.checked?"เปิดธีมแล้ว":"ปิดธีมแล้ว")}catch(x){toast(lgMsg(x));on.checked=!on.checked}};
-      const ed=el("button",{type:"button",className:"btn btn-line",text:"แก้ไข"});ed.onclick=()=>edit(t);
-      return el("div",{className:"fxadm-r"+(t===cur?" cur":"")},[sw,el("span",{className:"fxadm-t"},[el("b",{text:t.name+(t===cur?"  · กำลังแสดง":"")}),el("small",{text:(n?fxRange(n):"ไม่มีกำหนดครั้งถัดไป")+(fxYearly(t)?" · ทุกปี":"")+(t.art?" · มีภาพแบนเนอร์":"")+(t.welcome?" · มีข้อความต้อนรับ":"")})]),el("label",{className:"fxsw-on"},[on,el("span",{text:"เปิด"})]),ed])});
-    c.replaceChildren(el("h3",{text:"✦ จัดการธีมตามเทศกาล"}),el("p",{className:"fxsub",text:"ธีมเปลี่ยนเองตามวันที่ที่ตั้งไว้ · ผู้ดูแลระบบเลือกธีมเองได้ · ทุกคนเห็นธีมเดียวกัน"}),
-      el("div",{className:"fxadm-s"},[el("div",{className:"fxadm-now"},[el("small",{text:"ธีมปัจจุบัน"}),el("b",{text:cur?cur.name:"ธีมปกติ"}),el("small",{text:st})]),
-        el("label",{className:"fxadm-auto"},[autoChk,el("span",{text:"เปิดใช้งานธีมอัตโนมัติ"})]),
-        el("div",{className:"fxadm-man"},[el("small",{text:"เลือกธีมเอง (ถึงวันที่ที่ตั้งแล้วกลับสู่อัตโนมัติ)"}),el("div",{className:"fxadm-mr"},[sel,until,use,back])])]),
-      el("div",{className:"fxadm-l"},rows),(()=>{const x=el("button",{type:"button",className:"btn btn-line",text:"ปิด"});x.onclick=close;return el("div",{className:"fxact"},[x])})())};
-  const edit=t=>{let pick=null,remove=false;const f=(lbl,inp,hint)=>el("label",{className:"fxf"},[el("span",{text:lbl}),inp,hint?el("small",{text:hint}):el("span")]);
-    const name=el("input",{type:"text",value:t.name,maxLength:60}),s=el("input",{type:"date",value:t.start}),e=el("input",{type:"date",value:t.end}),yr=el("input",{type:"checkbox",checked:fxYearly(t)});
-    const th=el("input",{type:"text",value:t.th,maxLength:120}),en=el("input",{type:"text",value:t.en,maxLength:120}),wel=el("textarea",{rows:2,maxLength:300,value:t.welcome||"",placeholder:"เช่น ขอให้ทุกคนเดินทางกลับบ้านโดยสวัสดิภาพ"});
-    const on=el("input",{type:"checkbox",checked:!!t.on});
-    const pvImg=el("div",{className:"fxed-img"}),file=el("input",{type:"file",accept:"image/*",id:"fxFile"});
-    const drawImg=()=>{const cur=pick?pick.thumb:(!remove&&FXTH[t.key]&&FXTH[t.key].v===t.art?FXTH[t.key].d:"");
-      pvImg.replaceChildren(cur?el("img",{src:cur,alt:""}):el("div",{className:"fxed-none",text:t.art&&!remove&&!pick?"มีภาพแบนเนอร์แล้ว (กำลังโหลดตัวอย่าง…)":"ยังไม่มีภาพ · ใช้แบนเนอร์ปกติ + แถบคำอวยพรเส้นทอง"}));
-      if(!cur&&t.art&&!remove&&!pick)fxArt(t).then(a=>{if(a&&!pick&&!remove)pvImg.replaceChildren(el("img",{src:a,alt:""}))}).catch(()=>{})};
-    drawImg();
-    file.onchange=async()=>{const fl=file.files&&file.files[0];if(!fl)return;try{pick=await fxImg(fl);remove=false;drawImg();toast("เลือกภาพแล้ว "+pick.w+"×"+pick.h+" px")}catch(x){toast(lgMsg(x))}};
-    const up=el("label",{className:"btn btn-line fxup"},[el("span",{text:"อัปโหลดภาพแบนเนอร์"}),file]);
-    const rm=el("button",{type:"button",className:"btn btn-line danger",text:"ลบภาพ"});rm.onclick=()=>{pick=null;remove=true;file.value="";drawImg()};
-    const val=()=>({key:t.key,name:name.value.trim()||t.name,start:s.value,end:e.value,yearly:yr.checked,th:th.value.trim(),en:en.value.trim(),welcome:wel.value.trim(),on:on.checked});
-    const pvB=el("button",{type:"button",className:"btn btn-line",text:"👁 ดูตัวอย่างบนหน้าเว็บ"});
-    pvB.onclick=()=>{const v=val();FX_PV={...t,...v,on:true,_artPv:pick?pick.full:remove?"":undefined};ov.style.display="none";go("home");window.scrollTo(0,0);applyFest();fxPvBar(FX_PV,()=>{ov.style.display=""})};
-    const cancel=el("button",{type:"button",className:"btn btn-line",text:"ยกเลิก"});cancel.onclick=()=>list();
-    const sv=el("button",{type:"button",className:"btn btn-blue",text:"บันทึกและเผยแพร่"});
-    sv.onclick=async()=>{const v=val();if(!/^\d{4}-\d{2}-\d{2}$/.test(v.start)||!/^\d{4}-\d{2}-\d{2}$/.test(v.end)){toast("ใส่วันเริ่มต้นและวันสิ้นสุดให้ครบ");return}
-      if(!v.yearly&&v.end<v.start){toast("วันสิ้นสุดต้องไม่ก่อนวันเริ่มต้น");return}
-      busy(sv,true,"กำลังบันทึก…");try{let r=await run("saveFestTheme",v);
-        if(pick){busy(sv,true,"กำลังอัปโหลดภาพ…");r=await run("setFestArt",t.key,pick.full,pick.thumb);const nt=(r.themes||[]).find(x=>x.key===t.key);if(nt){FXART[t.key]={v:nt.art,d:pick.full};FXTH[t.key]={v:nt.art,d:pick.thumb};try{localStorage.setItem("ge_fxth",JSON.stringify(FXTH))}catch(e){}}}
-        else if(remove&&t.art){r=await run("setFestArt",t.key,"","");delete FXTH[t.key]}
-        done(r);toast("บันทึกธีม “"+v.name+"” แล้ว");list()}catch(x){toast("บันทึกไม่สำเร็จ: "+lgMsg(x));busy(sv,false,"บันทึกและเผยแพร่")}};
-    c.replaceChildren(el("h3",{text:"แก้ไขธีม · "+t.name}),el("p",{className:"fxsub",text:"ใส่ {พ.ศ.} หรือ {ค.ศ.} ในข้อความ เพื่อแสดงปีปัจจุบันอัตโนมัติ"}),
-      el("div",{className:"fxed"},[f("ชื่อธีม",name),el("div",{className:"fxed-2"},[f("วันที่เริ่มต้น",s),f("วันที่สิ้นสุด",e)]),
-        el("div",{className:"fxed-chk"},[el("label",{},[yr,el("span",{text:"ซ้ำทุกปี (ใช้วันและเดือนเดิม)"})]),el("label",{},[on,el("span",{text:"เปิดใช้ธีมนี้"})])]),
-        f("ข้อความอวยพร (ไทย)",th),f("ข้อความอวยพร (อังกฤษ)",en),f("ข้อความต้อนรับพนักงาน",wel,"แสดงใต้แบนเนอร์และในการ์ดกิจกรรมพิเศษ · เว้นว่างได้"),
-        el("div",{className:"fxf"},[el("span",{text:"ภาพแบนเนอร์"}),pvImg,el("div",{className:"fxed-ib"},[up,rm]),el("small",{text:"แนะนำ 2000 × 375 px (สัดส่วนเท่าแบนเนอร์ปัจจุบัน) · JPG/PNG · ระบบย่อขนาดให้เอง"})])]),
-      el("div",{className:"fxact"},[cancel,pvB,sv]))};
-  list();if(openKey){const t=(FEST&&FEST.themes||[]).find(x=>x.key===openKey);if(t)edit(t)}}
-applyFest();
 async function boot(){
   try{
     const d=await run("getData",PREVIEW);ME=d.me||ME;{const L=$("#login");L.hidden=true;L.classList.remove("wait")}if(!PREVIEW)REAL_ADMIN=ME.role==="admin";db=ME.role==="admin"&&!PREVIEW?true:null;editing=false;
@@ -2357,7 +2007,7 @@ async function boot(){
     else{$("#whoName").textContent="เข้าสู่ระบบ";$("#avatar").innerHTML=AV0}
     document.querySelector(".me").classList.toggle("guest",!!ME.guest);$("#logoutItem").hidden=!!ME.guest;
     $("#navPhotoT").textContent=["hr","admin"].includes(ME.role)?"รูปถ่ายพนักงาน":"รูปของฉัน";$("#navTeam").hidden=$("#tileTeam").hidden=!(ME.isMgr&&!["hr","admin"].includes(ME.role));TEAM=null;if(view==="team")loadTeam();
-    document.querySelector('[data-nav="settings"]').hidden=ME.role!=="admin";$("#permItem").hidden=ME.role!=="admin"||!!PREVIEW;$("#festItem").hidden=ME.role!=="admin"||!!PREVIEW;$("#fbItem").hidden=!["admin","hr"].includes(ME.role)||!!PREVIEW;
+    document.querySelector('[data-nav="settings"]').hidden=ME.role!=="admin";$("#permItem").hidden=ME.role!=="admin"||!!PREVIEW;$("#fbItem").hidden=!["admin","hr"].includes(ME.role)||!!PREVIEW;
     
     $("#whoRole").textContent=ME.guest?"หัวหน้างาน / HR":({admin:"ผู้ดูแลระบบ",hr:"ฝ่าย HR",manager:"หัวหน้างาน",staff:"พนักงาน"})[ME.role]||"German Engineering";
     $("#intro").innerHTML=INTRO0;if(!["admin","hr"].includes(ME.role))$("#intro").innerHTML="<b>ระบบงานของคุณ</b> รวมระบบที่คุณใช้งานได้ กดที่การ์ดเพื่อเข้าสู่ระบบ ถ้าไม่เห็นระบบที่ต้องใช้ ติดต่อฝ่าย HR";
@@ -3008,7 +2658,6 @@ async function openPreview(){
   form={coll:"__preview"};$("#formErr").hidden=true;$("#saveBtn").textContent="ดูมุมมองนี้";$("#sheet").hidden=false;
 }
 $("#pvItem").onclick=()=>openPreview();
-$("#festItem").onclick=()=>festAdmin();
 
 </script>
 </body>
