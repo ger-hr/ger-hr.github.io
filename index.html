@@ -2012,7 +2012,7 @@ async function boot(){
     $("#whoRole").textContent=ME.guest?"หัวหน้างาน / HR":({admin:"ผู้ดูแลระบบ",hr:"ฝ่าย HR",manager:"หัวหน้างาน",staff:"พนักงาน"})[ME.role]||"German Engineering";
     $("#intro").innerHTML=INTRO0;if(!["admin","hr"].includes(ME.role))$("#intro").innerHTML="<b>ระบบงานของคุณ</b> รวมระบบที่คุณใช้งานได้ กดที่การ์ดเพื่อเข้าสู่ระบบ ถ้าไม่เห็นระบบที่ต้องใช้ ติดต่อฝ่าย HR";
     apply(d);show(location.hash.slice(1),false);
-    $("#pvItem").hidden=!REAL_ADMIN;paintPreviewBar();
+    $("#pvItem").hidden=!REAL_ADMIN;paintPreviewBar();try{guideMaybe()}catch(e){}
     for(const k in D)delete D[k];for(const k in E)delete E[k];feedItems=[];mcpState="loading";
     COMP=null;loadCompany();PH=null;loadPhotos();
     if(canDash()){loadDash(false);if(!POLL)POLL=setInterval(()=>{if(!document.hidden&&canDash())loadDash(true)},15*60e3)}else{mcpState="none";paintDash()}
@@ -2659,6 +2659,49 @@ async function openPreview(){
 }
 $("#pvItem").onclick=()=>openPreview();
 
+
+/* ===== วิดีโอสอนใช้งาน: เด้งครั้งแรกหลังเข้าสู่ระบบ + ปุ่มดูซ้ำในหน้าหลัก ===== */
+var GUIDE={v:"1",clips:[
+  {k:"m",t:"แบบมือถือ",id:"17J4Vd6jUqK9AE_RJ20Ck-HXdwMIFltO5",tall:true},
+  {k:"d",t:"แบบหน้าเว็บ",id:"1zzXxnNqIqrbY56W8AMfL3cgemE2bgliS",tall:false}]};
+(function(){const st=document.createElement("style");st.textContent=`
+.gd-tile{display:flex;align-items:center;gap:14px;width:100%;margin:0 0 14px;padding:14px 16px;border:0;border-radius:10px;cursor:pointer;font:inherit;text-align:left;color:#fff;background:linear-gradient(100deg,#c8102e,#e2462f);box-shadow:0 6px 16px rgba(200,16,46,.22)}
+.gd-tile .gp{flex:none;width:44px;height:44px;border-radius:50%;background:#fff;display:grid;place-items:center}
+.gd-tile .gp svg{margin-left:3px}.gd-tile b{display:block;font-size:16px}.gd-tile small{opacity:.92;font-size:13px}
+.gd-mask{position:fixed;inset:0;z-index:9000;background:rgba(255,245,247,.55);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:14px}
+.gd-box{background:#fff;border-radius:14px;max-width:min(96vw,980px);width:100%;max-height:96vh;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.4)}
+.gd-hd{display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid #eee}
+.gd-hd h3{margin:0;font-size:17px;flex:1}.gd-x{border:0;background:#f2f2f4;border-radius:50%;width:34px;height:34px;font-size:18px;cursor:pointer}
+.gd-tabs{display:flex;gap:6px;padding:10px 14px 0;flex-wrap:wrap}.gd-tabs button{border:1px solid #ddd;background:#fff;border-radius:99px;padding:6px 14px;font:inherit;font-size:14px;cursor:pointer}
+.gd-tabs button.on{background:#c8102e;border-color:#c8102e;color:#fff}
+.gd-v{padding:12px 14px;display:flex;justify-content:center;background:#f6eef0;margin:10px 14px;border-radius:10px}
+.gd-v iframe{border:0;border-radius:8px;background:#000;display:block}
+.gd-ft{display:flex;align-items:center;gap:10px;padding:0 14px 14px;font-size:13px;color:#666}.gd-ft label{display:flex;gap:6px;align-items:center;flex:1}
+.gd-ft .btn{white-space:nowrap}`;document.head.appendChild(st)})();
+function guideClips(){return GUIDE.clips.filter(c=>c.id)}
+function guideKey(){return"hub-guide-"+GUIDE.v+":"+((ME&&(ME.empId||ME.email))||"x")}
+function guideTile(){const h=$("#ctilesH");if(!h||$("#gdTile")||!guideClips().length)return;
+  const b=el("button",{type:"button",className:"gd-tile",id:"gdTile"});
+  b.innerHTML='<span class="gp"><svg width="20" height="20" viewBox="0 0 24 24" fill="#c8102e"><path d="M6 4l14 8-14 8z"/></svg></span><span><b>วิดีโอสอนใช้งาน</b><small>สอนใช้ทุกเมนู · แบบมือถือ และแบบหน้าเว็บ</small></span>';
+  b.onclick=()=>guideOpen();h.parentNode.insertBefore(b,h)}
+function guideOpen(first){const C=guideClips();if(!C.length)return;const old=$("#gdMask");if(old)old.remove();
+  const m=el("div",{className:"gd-mask",id:"gdMask"}),box=el("div",{className:"gd-box"});m.appendChild(box);
+  const hd=el("div",{className:"gd-hd"});hd.innerHTML='<h3>วิดีโอสอนใช้งาน GE HR Hub</h3>';const x=el("button",{type:"button",className:"gd-x",text:"✕"});hd.appendChild(x);box.appendChild(hd);
+  const tabs=el("div",{className:"gd-tabs"}),vv=el("div",{className:"gd-v"});box.appendChild(tabs);box.appendChild(vv);
+  const play=c=>{[...tabs.children].forEach(t=>t.classList.toggle("on",t.dataset.k===c.k));
+    const vh=Math.min(innerHeight*.66,c.tall?760:560),w=c.tall?Math.round(vh*9/16):Math.min(innerWidth*.9-56,Math.round(vh*16/9)),h=c.tall?vh:Math.round(w*9/16);
+    vv.innerHTML='<iframe allow="autoplay; fullscreen" allowfullscreen width="'+w+'" height="'+h+'" src="https://drive.google.com/file/d/'+c.id+'/preview"></iframe>'};
+  if(C.length>1)C.forEach(c=>{const t=el("button",{type:"button",text:c.t});t.dataset.k=c.k;t.onclick=()=>play(c);tabs.appendChild(t)});
+  const ft=el("div",{className:"gd-ft"});
+  if(first){ft.innerHTML='<label><input type="checkbox" id="gdNo" checked> ไม่ต้องแสดงอัตโนมัติอีก (ดูซ้ำได้ที่ปุ่ม "วิดีโอสอนใช้งาน" ในหน้าหลัก)</label>'}
+  else ft.innerHTML='<span style="flex:1">กดเล่นในกรอบวิดีโอ · กดปุ่มขยายเพื่อดูเต็มจอ</span>';
+  const ok=el("button",{type:"button",className:"btn",text:first?"เริ่มใช้งาน":"ปิด"});ft.appendChild(ok);box.appendChild(ft);
+  const close=()=>{if(first){const no=$("#gdNo");if(!no||no.checked){try{localStorage.setItem(guideKey(),"1")}catch(e){}}}m.remove()};
+  x.onclick=ok.onclick=close;m.onclick=e=>{if(e.target===m)close()};
+  document.body.appendChild(m);play(C.find(c=>c.k===(innerWidth<700?"m":"d"))||C[0])}
+function guideMaybe(){guideTile();if(!ME||ME.guest||PREVIEW||!guideClips().length)return;
+  let seen=null;try{seen=localStorage.getItem(guideKey())}catch(e){seen="1"}
+  if(!seen)setTimeout(()=>{if(!$("#gdMask")&&!$("#login:not([hidden])"))guideOpen(true)},700)}
 </script>
 </body>
 </html>
