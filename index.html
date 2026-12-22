@@ -1423,7 +1423,7 @@ $("#bell").onclick=()=>nav("news");
 const VIEWS=["home","org","phone","cars","jobs","team","photo","perm","feedback","systems","news","help"];let view="home";
 function show(k,scroll){if(!VIEWS.includes(k))k="home";if(view==="news"&&k!=="news"&&typeof markSeen==="function")markSeen();view=k;if(k==="news"&&typeof paintFeed==="function")paintFeed();
   document.querySelectorAll(".view").forEach(v=>v.hidden=v.dataset.view!==k);
-  document.querySelector(".hero").classList.toggle("compact",k!=="home");document.body.classList.toggle("staffhome",k==="home"&&!["hr","admin"].includes(ME.role));$("#hrHome").hidden=!canDash();$("#ctiles").hidden=$("#ctilesH").hidden=["hr","admin"].includes(ME.role);{const sb=document.querySelector('#navSys [data-nav="systems"]');if(sb)sb.hidden=!["hr","admin"].includes(ME.role);}if(typeof renderHomeSys==="function")renderHomeSys();if(typeof paintCompany==="function")paintCompany();if(k==="team"&&typeof loadTeam==="function"&&!TEAM)loadTeam();if(k==="perm"&&typeof loadPerm==="function")loadPerm();if(k==="feedback"&&typeof loadFb==="function")loadFb();
+  document.querySelector(".hero").classList.toggle("compact",k!=="home");document.body.classList.toggle("staffhome",k==="home"&&!HRV(ME.role));$("#hrHome").hidden=!canDash();$("#ctiles").hidden=$("#ctilesH").hidden=HRV(ME.role);{const sb=document.querySelector('#navSys [data-nav="systems"]');if(sb)sb.hidden=!HRV(ME.role);}if(typeof renderHomeSys==="function")renderHomeSys();if(typeof paintCompany==="function")paintCompany();if(k==="team"&&typeof loadTeam==="function"&&!TEAM)loadTeam();if(k==="perm"&&typeof loadPerm==="function")loadPerm();if(k==="feedback"&&typeof loadFb==="function")loadFb();
   document.querySelectorAll("[data-nav]").forEach(b=>b.setAttribute("aria-current",b.dataset.nav==="settings"?editing:b.dataset.nav===k));
   if(scroll!==false)window.scrollTo({top:0,behavior:"smooth"})}
 function nav(k){
@@ -1916,7 +1916,7 @@ function paintDash(){
   const l=L.find(x=>x.id===curTab),r=compute(l.id);body.style.setProperty("--c",l.color||COLORS[0]);
   const ts=Math.max(0,...DASH[l.id].q.map(k=>T[k]||0));
   const head=el("div",{className:"db-h"},[el("span",{className:"dot big",html:sico(l.id)}),el("div",{},[el("h3",{text:l.name}),el("p",{text:(l.desc||"")})]),
-    el("div",{className:"db-r"},[ts?el("span",{className:"upd",text:"ข้อมูล ณ "+new Date(ts).toLocaleString("th-TH",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"})}):null,(l.dashOnly&&!["hr","admin"].includes(ME.role))?null:el("a",{className:"go sm",href:l.url,target:"_blank",rel:"noopener",html:GOI+"เปิดระบบ"})])]);
+    el("div",{className:"db-r"},[ts?el("span",{className:"upd",text:"ข้อมูล ณ "+new Date(ts).toLocaleString("th-TH",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"})}):null,(l.dashOnly&&!HRV(ME.role))?null:el("a",{className:"go sm",href:l.url,target:"_blank",rel:"noopener",html:GOI+"เปิดระบบ"})])]);
   if(r.loading)body.replaceChildren(head,el("div",{className:"skel",style:"height:220px"}));
   else if(r.note)body.replaceChildren(head,note(...r.note));
   else body.replaceChildren(head,!r.stats.length?"":el("div",{className:"stats s"+r.stats.length},r.stats.map(([v,lb,w])=>el("div",{className:"stat"+(w?" warn":"")},[el("b",{html:v}),el("span",{text:lb})]))),el("div",{className:"charts"},r.full()));
@@ -1987,7 +1987,7 @@ function renderQuick2(){
 }
 
 function renderHomeSys(){const box=$("#homeSysG");if(!box)return;
-  const show=!["hr","admin"].includes(ME.role);const L=[...links].sort((a,b)=>(a.order??0)-(b.order??0)),Q=[...quick].sort((a,b)=>(a.order??0)-(b.order??0));
+  const show=!HRV(ME.role);const L=[...links].sort((a,b)=>(a.order??0)-(b.order??0)),Q=[...quick].sort((a,b)=>(a.order??0)-(b.order??0));
   $("#homeSys").hidden=!show||!L.length;if(!show)return;$("#homeSysN").textContent=L.length+" ระบบ";
   const item=(name,sub,url,ico)=>{const a=el("a",{className:"ctile hs",href:url,target:"_blank",rel:"noopener",title:name,html:'<span class="cti">'+ico+'</span><span class="hs-t"><b>'+esc(name)+'</b><small>'+esc(sub||"")+'</small></span>'});return a};
   box.replaceChildren(...L.map(l=>item(l.name,(l.desc||"").split("·")[0].trim(),l.url,sico(l.id))));
@@ -1998,7 +1998,7 @@ document.addEventListener("click",e=>{if(!e.target.closest(".more")){$("#moreMen
 $("#moreMenu").addEventListener("click",e=>{if(e.target.closest("button,a")){$("#moreMenu").hidden=true}});
 $("#toReports").onclick=()=>$("#reportsH").scrollIntoView({behavior:"smooth",block:"start"});
 
-let PREVIEW=null,REAL_ADMIN=false,POLL=0;const AV0=$("#avatar").innerHTML;const INTRO0=$("#intro").innerHTML;
+let PREVIEW=null,REAL_ADMIN=false,POLL=0;function HRV(r){return r==="hr"||r==="admin"||r==="exec"}function HRE(r){return r==="hr"||r==="admin"}   /* 22 ธ.ค. 2569: HRV = เห็นแบบ HR (รวมผู้บริหาร) · HRE = แก้ไขได้ */const AV0=$("#avatar").innerHTML;const INTRO0=$("#intro").innerHTML;
 async function boot(){
   try{
     const d=await run("getData",PREVIEW);ME=d.me||ME;{const L=$("#login");L.hidden=true;L.classList.remove("wait")}if(!PREVIEW)REAL_ADMIN=ME.role==="admin";db=ME.role==="admin"&&!PREVIEW?true:null;editing=false;
@@ -2006,11 +2006,11 @@ async function boot(){
     if(nm){$("#whoName").textContent=nm.replace(/^(นาย|นางสาว|นาง)\s*/,"");$("#avatar").textContent=nm.replace(/^(นาย|นางสาว|นาง)\s*/,"").trim().charAt(0).toUpperCase()}
     else{$("#whoName").textContent="เข้าสู่ระบบ";$("#avatar").innerHTML=AV0}
     document.querySelector(".me").classList.toggle("guest",!!ME.guest);$("#logoutItem").hidden=!!ME.guest;
-    $("#navPhotoT").textContent=["hr","admin"].includes(ME.role)?"รูปถ่ายพนักงาน":"รูปของฉัน";$("#navTeam").hidden=$("#tileTeam").hidden=!(ME.isMgr&&!["hr","admin"].includes(ME.role));TEAM=null;if(view==="team")loadTeam();
-    document.querySelector('[data-nav="settings"]').hidden=ME.role!=="admin";$("#permItem").hidden=ME.role!=="admin"||!!PREVIEW;$("#fbItem").hidden=!["admin","hr"].includes(ME.role)||!!PREVIEW;
+    $("#navPhotoT").textContent=HRV(ME.role)?"รูปถ่ายพนักงาน":"รูปของฉัน";$("#navTeam").hidden=$("#tileTeam").hidden=!((ME.isMgr&&!HRV(ME.role))||ME.role==="exec");TEAM_SUP=ME.role==="exec"?"*":"";TEAM=null;if(view==="team")loadTeam();
+    document.querySelector('[data-nav="settings"]').hidden=ME.role!=="admin";$("#permItem").hidden=ME.role!=="admin"||!!PREVIEW;$("#fbItem").hidden=!HRV(ME.role)||!!PREVIEW;
     
-    $("#whoRole").textContent=ME.guest?"หัวหน้างาน / HR":({admin:"ผู้ดูแลระบบ",hr:"ฝ่าย HR",manager:"หัวหน้างาน",staff:"พนักงาน"})[ME.role]||"German Engineering";
-    $("#intro").innerHTML=INTRO0;if(!["admin","hr"].includes(ME.role))$("#intro").innerHTML="<b>ระบบงานของคุณ</b> รวมระบบที่คุณใช้งานได้ กดที่การ์ดเพื่อเข้าสู่ระบบ ถ้าไม่เห็นระบบที่ต้องใช้ ติดต่อฝ่าย HR";
+    $("#whoRole").textContent=ME.guest?"หัวหน้างาน / HR":({admin:"ผู้ดูแลระบบ",exec:"ผู้บริหาร",hr:"ฝ่าย HR",manager:"หัวหน้างาน",staff:"พนักงาน"})[ME.role]||"German Engineering";
+    $("#intro").innerHTML=INTRO0;if(!HRV(ME.role))$("#intro").innerHTML="<b>ระบบงานของคุณ</b> รวมระบบที่คุณใช้งานได้ กดที่การ์ดเพื่อเข้าสู่ระบบ ถ้าไม่เห็นระบบที่ต้องใช้ ติดต่อฝ่าย HR";
     apply(d);show(location.hash.slice(1),false);
     $("#pvItem").hidden=!REAL_ADMIN;paintPreviewBar();try{guideMaybe()}catch(e){}
     for(const k in D)delete D[k];for(const k in E)delete E[k];feedItems=[];mcpState="loading";
@@ -2031,9 +2031,9 @@ function paintTeam(){
   const T=TEAM,yr=T.year,L=T.list;
   // HR เลือกดูทีมของหัวหน้าคนอื่นได้
   const acts=[];
-  if(T.sups&&T.sups.length){const sel=el("select",{className:"tsel"},[el("option",{value:"",text:"ทีมของฉัน"}),...T.sups.map(x=>el("option",{value:x.id,text:pNameShort(x)+" · "+x.n+" คน"}))]);sel.value=TEAM_SUP;sel.onchange=()=>{TEAM_SUP=sel.value;TEAM=null;loadTeam()};acts.push(el("label",{className:"tsl"},[el("span",{text:"ดูทีมของ"}),sel]))}
+  if(T.sups&&T.sups.length){const sel=el("select",{className:"tsel"},[el("option",{value:"",text:"ทีมของฉัน"}),el("option",{value:"*",text:"ทั้งบริษัท"}),...T.sups.map(x=>el("option",{value:x.id,text:pNameShort(x)+" · "+x.n+" คน"}))]);sel.value=TEAM_SUP;sel.onchange=()=>{TEAM_SUP=sel.value;TEAM=null;loadTeam()};acts.push(el("label",{className:"tsl"},[el("span",{text:"ดูทีมของ"}),sel]))}
   const rf=el("button",{type:"button",className:"btn btn-line",text:"รีเฟรช"});rf.onclick=()=>{TEAM=null;loadTeam()};acts.push(rf);act.replaceChildren(...acts);
-  $("#teamSub").textContent=(TEAM_SUP?"ทีมของ "+pNameShort({name:T.rootName}):"ลูกน้องทั้งหมดของคุณ")+" (ตรงและทางอ้อม) · ข้อมูลจาก HR Master ใบเตือน ประเมิน 360 และ People Development";
+  $("#teamSub").textContent=(TEAM_SUP==="*"?"พนักงานทั้งบริษัท":TEAM_SUP?"ทีมของ "+pNameShort({name:T.rootName})+" (ตรงและทางอ้อม)":"ลูกน้องทั้งหมดของคุณ (ตรงและทางอ้อม)")+" · ข้อมูลจาก HR Master ใบเตือน ประเมิน 360 และ People Development";
   if(!L.length){box.replaceChildren(el("div",{className:"empty-card"},[el("strong",{text:"ยังไม่มีลูกน้องในทะเบียน"}),"ข้อมูลหัวหน้างานมาจากช่อง supervisor_id ใน HR Master"]));return}
   const wy=x=>x.warn.filter(w=>String(w.d).startsWith(yr));
   const inProb=x=>x.prob&&x.prob>=TODAY;
@@ -2089,8 +2089,8 @@ function shareBtns(getText,cls,noLine){const c=el("button",{type:"button",classN
 
 /* ===== จัดการสิทธิ์ผู้ใช้ (admin) ===== */
 var PERM=null,PERM_ERR="",permEdit=null;
-const ROLE_TH={admin:"ผู้ดูแลระบบ",hr:"ฝ่าย HR",manager:"หัวหน้างาน",staff:"พนักงาน"};
-const ROLE_DESC={admin:"เห็นทุกอย่าง แก้ไขลิงก์ ข่าวสาร ตำแหน่งงาน และจัดการสิทธิ์",hr:"เห็นแดชบอร์ดทุกระบบ สถานะรูปพนักงาน เบอร์มือถือ",manager:"เห็นทีมของตัวเอง + แดชบอร์ดที่เลือก",staff:"พนักงานทั่วไป + แดชบอร์ดที่เลือก"};
+const ROLE_TH={admin:"ผู้ดูแลระบบ",exec:"ผู้บริหาร",hr:"ฝ่าย HR",manager:"หัวหน้างาน",staff:"พนักงาน"};
+const ROLE_DESC={admin:"เห็นทุกอย่าง แก้ไขลิงก์ ข่าวสาร ตำแหน่งงาน และจัดการสิทธิ์",exec:"เห็นแดชบอร์ดทุกระบบและทีมทั้งบริษัทแบบฝ่าย HR · ดูอย่างเดียว",hr:"เห็นแดชบอร์ดทุกระบบ สถานะรูปพนักงาน เบอร์มือถือ",manager:"เห็นทีมของตัวเอง + แดชบอร์ดที่เลือก",staff:"พนักงานทั่วไป + แดชบอร์ดที่เลือก"};
 async function loadPerm(){PERM_ERR="";if(!COMP)loadCompany();if(!PERM)paintPerm();try{PERM=await run("getPerm")}catch(x){PERM_ERR=lgMsg(x)}paintPerm()}
 async function permSave(u){try{PERM=await run("savePerm",u);toast("บันทึกสิทธิ์แล้ว");permEdit=null;paintPerm()}catch(x){toast(lgMsg(x))}}
 async function permDel(u){if(!confirm("ลบสิทธิ์ของ "+(u.name||u.email)+" ?\nคนนี้จะกลับเป็นพนักงานทั่วไป"))return;try{PERM=await run("deletePerm",u.email);toast("ลบแล้ว");paintPerm()}catch(x){toast(lgMsg(x))}}
@@ -2121,14 +2121,14 @@ function paintPerm(){
   who.onkeydown=e=>{if(sug.hidden)return;if(e.key==="ArrowDown"){hi=Math.min(hits.length-1,hi+1);draw();e.preventDefault()}else if(e.key==="ArrowUp"){hi=Math.max(0,hi-1);draw();e.preventDefault()}else if(e.key==="Enter"&&hits[hi]){pick(hits[hi]);e.preventDefault()}else if(e.key==="Escape")sug.hidden=true};
   who.onblur=()=>setTimeout(()=>sug.hidden=true,150);
   let role=ed.role;
-  const roleBox=el("div",{className:"prole"},["admin","hr","manager","staff"].map(r=>{const b=el("button",{type:"button",className:"prb",html:"<b>"+ROLE_TH[r]+"</b><small>"+ROLE_DESC[r]+"</small>"});b.setAttribute("aria-pressed",r===role);b.onclick=()=>{role=r;roleBox.querySelectorAll(".prb").forEach(x=>x.setAttribute("aria-pressed",x===b));dashWrap.hidden=["admin","hr"].includes(r);carWrap.hidden=r==="admin"};return b}));
+  const roleBox=el("div",{className:"prole"},["admin","exec","hr","manager","staff"].map(r=>{const b=el("button",{type:"button",className:"prb",html:"<b>"+ROLE_TH[r]+"</b><small>"+ROLE_DESC[r]+"</small>"});b.setAttribute("aria-pressed",r===role);b.onclick=()=>{role=r;roleBox.querySelectorAll(".prb").forEach(x=>x.setAttribute("aria-pressed",x===b));dashWrap.hidden=HRV(r);carWrap.hidden=r==="admin"};return b}));
   const cur=new Set(String(ed.dash).split(/[,;\s]+/).filter(Boolean));
   const dashWrap=el("div",{className:"pdash"},[el("small",{text:"แดชบอร์ดที่ให้เห็นเพิ่ม (ไม่บังคับ)"}),el("div",{className:"pdl"},P.dashes.map(d=>{const c=el("input",{type:"checkbox",value:d.id,checked:cur.has(d.id)||cur.has("all")});return el("label",{className:"pchk"},[c,el("span",{text:d.name})])}))]);
-  dashWrap.hidden=["admin","hr"].includes(role);
+  dashWrap.hidden=HRV(role);
   const carChk=el("input",{type:"checkbox",value:"car-admin",checked:cur.has("car-admin")});
   const carWrap=el("div",{className:"pdash"},[el("small",{text:"หน้ารถบริษัท"}),el("div",{className:"pdl"},[el("label",{className:"pchk"},[carChk,el("span",{text:"🚗 ผู้ดูแลรถ — เห็นรายการรอจัดรถ · พิมพ์ใบกำกับ · บันทึกคืนรถ · ตั้งสถานะรถ"})])])]);carWrap.hidden=role==="admin";
   const save=el("button",{type:"button",className:"btn btn-blue",text:permEdit?"บันทึกการแก้ไข":"เพิ่มสิทธิ์"});
-  save.onclick=()=>{const dash=[...dashWrap.querySelectorAll("input:checked")].map(x=>x.value).join(", ");if(!em.value.trim()){toast("กรุณาใส่อีเมล");return}const ca=role!=="admin"&&carChk.checked?["car-admin"]:[];permSave({email:em.value.trim(),role,note:nt.value.trim(),dash:(["admin","hr"].includes(role)?[]:dash?[dash]:[]).concat(ca).join(", ")})};
+  save.onclick=()=>{const dash=[...dashWrap.querySelectorAll("input:checked")].map(x=>x.value).join(", ");if(!em.value.trim()){toast("กรุณาใส่อีเมล");return}const ca=role!=="admin"&&carChk.checked?["car-admin"]:[];permSave({email:em.value.trim(),role,note:nt.value.trim(),dash:(HRV(role)?[]:dash?[dash]:[]).concat(ca).join(", ")})};
   const cancel=permEdit?(()=>{const b=el("button",{type:"button",className:"btn btn-line",text:"ยกเลิก"});b.onclick=()=>{permEdit=null;paintPerm()};return b})():null;
   const form=el("section",{className:"panel pform"},[el("h3",{text:permEdit?"แก้ไขสิทธิ์: "+(permEdit.name||permEdit.email):"เพิ่มผู้ใช้"}),
     permEdit?null:el("div",{className:"pf"},[el("span",{text:"ค้นหาพนักงาน"}),el("div",{className:"pwho"},[who,sug]),hint]),
@@ -2143,7 +2143,7 @@ function paintPerm(){
     ...rows.map(u=>{const e=el("button",{type:"button",className:"btn btn-line",text:"แก้ไข"});e.onclick=()=>{permEdit=u;paintPerm();window.scrollTo({top:0,behavior:"smooth"})};
       const d=el("button",{type:"button",className:"btn btn-line danger",text:"ลบ"});d.onclick=()=>permDel(u);const self=u.email===P.me;if(self)d.disabled=true;
       return el("div",{className:"prow"},[el("span",{className:"prk r-"+u.role,text:ROLE_TH[u.role]||u.role}),el("div",{className:"prt"},[el("b",{text:(u.name?pNameShort(u):u.note||u.email.split("@")[0])+(self?" (คุณ)":"")}),el("small",{text:u.email}),
-        (()=>{const t=String(u.dash||"").split(/[,;\s]+/).filter(Boolean),ds=t.filter(x=>x!=="car-admin");return[ds.length&&!["admin","hr"].includes(u.role)?el("small",{className:"prd",text:"แดชบอร์ด: "+(ds.includes("all")?"ทุกระบบ":ds.map(dn).join(", "))}):null,t.includes("car-admin")&&u.role!=="admin"?el("small",{className:"prd",text:"🚗 ผู้ดูแลรถ"}):null]})()].flat()),el("div",{className:"tools"},[e,d])])})]);
+        (()=>{const t=String(u.dash||"").split(/[,;\s]+/).filter(Boolean),ds=t.filter(x=>x!=="car-admin");return[ds.length&&!HRV(u.role)?el("small",{className:"prd",text:"แดชบอร์ด: "+(ds.includes("all")?"ทุกระบบ":ds.map(dn).join(", "))}):null,t.includes("car-admin")&&u.role!=="admin"?el("small",{className:"prd",text:"🚗 ผู้ดูแลรถ"}):null]})()].flat()),el("div",{className:"tools"},[e,d])])})]);
   const auto=el("details",{className:"panel pauto"},[el("summary",{text:"หัวหน้างานอัตโนมัติจาก HR Master · "+P.managers.length+" คน (ไม่ต้องเพิ่มในหน้านี้)"}),
     el("p",{className:"upd",text:"คนที่มีลูกน้องในช่อง supervisor_id จะได้สิทธิ์หัวหน้างานเองเมื่อเข้าสู่ระบบ เห็นเมนู “ทีมของฉัน” เฉพาะลูกน้องตัวเอง"}),
     el("div",{className:"pmg"},P.managers.map(m=>el("span",{className:"oc-chip",text:pNameShort(m)+" · "+m.n+" คน"})))]);
@@ -2308,7 +2308,7 @@ function paintFb(){const box=$("#fbBody");if(!box)return;
   const items=list.map(r=>{const t=tl(r.type),rt=FB_RATE.find(x=>x[0]===+r.rating);
     const sel=el("select",{className:"tsel"},ST.map(x=>el("option",{value:x,text:x,selected:(r.status||"ใหม่")===x})));
     const rep=el("input",{type:"text",className:"fbrep",placeholder:"บันทึก/ตอบกลับ (เห็นเฉพาะ HR)",value:r.reply||""});
-    const sv=el("button",{type:"button",className:"btn btn-line",text:"บันทึก"});sv.onclick=async()=>{sv.disabled=true;try{FB=await run("updateFeedback",r.id,sel.value,rep.value);toast("บันทึกแล้ว");paintFb()}catch(x){toast(lgMsg(x));sv.disabled=false}};
+    const sv=el("button",{type:"button",className:"btn btn-line",text:"บันทึก"});sv.onclick=async()=>{sv.disabled=true;try{FB=await run("updateFeedback",r.id,sel.value,rep.value);toast("บันทึกแล้ว");paintFb()}catch(x){toast(lgMsg(x));sv.disabled=false}};if(FB.canEdit===false){sel.disabled=rep.disabled=true;sv.style.display="none"}
     return el("article",{className:"fbi"+(r.type==="bug"?" bug":"")},[el("div",{className:"fbi-h"},[el("span",{className:"fbe",text:rt?rt[1]:"–"}),el("span",{className:"pl"+(r.type==="bug"?" red":r.type==="idea"?" amber":""),text:t[1]+" "+t[2]}),el("span",{className:"pl",text:FB_AREA[r.area]||r.area||"–"}),
       r.easy?el("span",{className:"pl",text:(FB_EASY.find(e=>e[0]===r.easy)||["",r.easy])[1]}):null,el("small",{className:"fbi-w",text:[r.name||r.email||"ไม่ระบุชื่อ",r.device,String(r.at||"").replace("T"," ").slice(0,16)].filter(Boolean).join(" · ")})]),
       r.text?el("p",{className:"fbi-t",text:r.text}):el("p",{className:"fbi-t muted",text:"(ไม่ได้เขียนรายละเอียด)"}),el("div",{className:"fbi-a"},[sel,rep,sv])])});
@@ -2453,7 +2453,7 @@ async function orgAckList(){const ov=el("div",{className:"fbov"}),c=el("div",{cl
       const t="\ufeff"+[["รอบ","รหัสพนักงาน","ชื่อ","ชื่อเล่น","ส่วนงาน","ตำแหน่ง","สถานะ","วันเวลาที่รับทราบ"],...P.map(p=>[A.round.label,p.id,p.name,p.nick,p.dept,p.pos,p.at?"รับทราบแล้ว":"ยังไม่รับทราบ",p.at])].map(r=>r.map(e).join(",")).join("\r\n");
       const a=el("a",{href:URL.createObjectURL(new Blob([t],{type:"text/csv"})),download:"รับทราบผังองค์กร_"+TODAY+".csv"});document.body.append(a);a.click();a.remove()};
     const sh=el("a",{className:"sbtn",href:A.sheet,target:"_blank",rel:"noopener",text:"🔗 ชีตหลักฐาน"});
-    const nr=el("button",{type:"button",className:"sbtn",text:"🔄 เริ่มรอบใหม่"});nr.title="ประกาศผังฉบับใหม่ ทุกคนต้องกดรับทราบอีกครั้ง (ข้อมูลรอบเดิมยังเก็บไว้)";
+    const nr=el("button",{type:"button",className:"sbtn",text:"🔄 เริ่มรอบใหม่"});nr.title="ประกาศผังฉบับใหม่ ทุกคนต้องกดรับทราบอีกครั้ง (ข้อมูลรอบเดิมยังเก็บไว้)";if(!HRE(ME.role))nr.style.display="none";
     nr.onclick=async()=>{const l=prompt("ตั้งชื่อฉบับผังองค์กรที่ให้รับทราบ\n(ทุกคนต้องกดรับทราบใหม่ ข้อมูลรอบเดิมยังเก็บในชีต)","ผังองค์กรฉบับ "+thDate(TODAY));if(l==null)return;
       try{ACK=await run("newOrgAckRound",l);COMP.orgAck={round:{id:ACK.round.id,label:ACK.round.label},mine:""};toast("เริ่มรอบรับทราบใหม่แล้ว");draw();paintOrg()}catch(x){toast(lgMsg(x))}};
     c.replaceChildren(el("button",{type:"button",className:"lg-x",text:"×",onclick:()=>ov.remove()}),
@@ -2466,12 +2466,12 @@ async function orgAckList(){const ov=el("div",{className:"fbov"}),c=el("div",{cl
   draw()}
 function paintOrg(){
   const box=$("#orgBody");if(!compGuard(box))return;
-  const hrv=["hr","admin"].includes(ME.role);$("#orgMode").hidden=!ORG_READY&&!hrv;
+  const hrv=HRV(ME.role);$("#orgMode").hidden=!ORG_READY&&!hrv;
   if(!ORG_READY&&!hrv){box.replaceChildren(el("div",{className:"wip"},[el("div",{className:"wip-ic",text:"🛠️"}),el("h3",{text:"ฝ่าย HR กำลังจัดทำผังองค์กร"}),
     el("p",{text:"เรากำลังปรับปรุงโครงสร้างและตรวจสอบข้อมูลให้ถูกต้องครบถ้วน ผังองค์กรฉบับใหม่จะเปิดให้ดูเร็ว ๆ นี้"}),
     el("div",{className:"wip-bar"},[el("i")]),el("small",{text:"ระหว่างนี้ค้นหาเพื่อนร่วมงานได้ที่ “สมุดโทรศัพท์”"}),(()=>{const b=el("button",{type:"button",className:"btn btn-line",text:"📞 ไปที่สมุดโทรศัพท์"});b.onclick=()=>go("phone");return b})()]));return}
   { const nb=$("#orgNote"); if(nb) nb.remove();
-    if(hrv&&!PREVIEW){const sw=el("button",{type:"button",className:"btn "+(ORG_READY?"btn-line":"btn-blue"),text:ORG_READY?"ปิดไม่ให้พนักงานเห็น":"เปิดให้พนักงานเห็นผังองค์กร"});
+    if(HRE(ME.role)&&!PREVIEW){const sw=el("button",{type:"button",className:"btn "+(ORG_READY?"btn-line":"btn-blue"),text:ORG_READY?"ปิดไม่ให้พนักงานเห็น":"เปิดให้พนักงานเห็นผังองค์กร"});
       sw.onclick=async()=>{sw.disabled=true;try{ORG_READY=await run("setOrgReady",!ORG_READY);toast(ORG_READY?"เปิดผังองค์กรให้พนักงานเห็นแล้ว":"ปิดผังองค์กรแล้ว พนักงานจะเห็นข้อความ “HR กำลังจัดทำ”");paintOrg()}catch(x){toast(lgMsg(x));sw.disabled=false}};
       box.before(el("div",{id:"orgNote",className:"wip-note"+(ORG_READY?" on":"")},[el("span",{text:ORG_READY?"✅ พนักงานทุกคนเห็นผังองค์กรนี้แล้ว":"🔒 ตอนนี้พนักงานยังไม่เห็นผังองค์กร (เห็นข้อความ “HR กำลังจัดทำ”) · HR และผู้ดูแลเห็นผังจริงเพื่อตรวจสอบ"}),sw]))} }
   try{paintOrgAckBar(box,hrv)}catch(x){console.error(x)}
@@ -2609,16 +2609,16 @@ function paintPhotos(){
     const paintList=()=>{const qq=(PH.q||"").toLowerCase();
       const show=(phFilter==="todo"?todo:phFilter==="ok"?ok:[...todo,...ok]).filter(x=>!qq||[x.name,x.nick,x.dept,x.pos].join(" ").toLowerCase().includes(qq));
       const sorted=show.slice().sort((a,b)=>(a.has-b.has)||String(a.dept).localeCompare(String(b.dept),"th")||a.name.localeCompare(b.name,"th"));
-      listBox.replaceChildren(...(sorted.length?sorted.map(x=>{const up=el("button",{type:"button",className:"btn btn-line",disabled:phBusy||!!PREVIEW,text:x.has?"เปลี่ยนรูป":"อัปโหลดแทน"});
+      listBox.replaceChildren(...(sorted.length?sorted.map(x=>{const up=el("button",{type:"button",className:"btn btn-line",disabled:phBusy||!!PREVIEW||PH.canEdit===false,text:x.has?"เปลี่ยนรูป":"อัปโหลดแทน"});
         up.onclick=()=>pickPhoto((full,thumb)=>doUpload("uploadPhotoFor",[x.id,full,thumb],x.name));
-        const lk=el("button",{type:"button",className:"btn btn-line",disabled:!!PREVIEW,text:"ส่งลิงก์"});lk.onclick=()=>makeLinks([x.id]);
+        const lk=el("button",{type:"button",className:"btn btn-line",disabled:!!PREVIEW||PH.canEdit===false,text:"ส่งลิงก์"});lk.onclick=()=>makeLinks([x.id]);
         return el("div",{className:"phrow"+(x.has?" ok":"")},[phAvatar(x.id,x.name),el("div",{className:"phr-t"},[el("b",{text:x.name+(x.nick?" ("+x.nick+")":"")}),el("small",{text:[x.pos,x.dept].filter(Boolean).join(" · ")}),x.noLogin&&!x.has?el("small",{className:"warn",text:"ยังไม่เคยเข้าสู่ระบบ — กด “ส่งลิงก์” ให้ทาง LINE หรือ HR อัปโหลดแทน"}):null]),
           el("div",{className:"phr-s"},[x.has?el("span",{className:"pl green",text:"✓ เรียบร้อยแล้ว"}):el("span",{className:"pl red",text:"ยังไม่มีรูป"}),x.has&&x.at?el("small",{text:thDate(isoDay(x.at))+(x.src==="HUB_SELF"?" · อัปเอง":x.src==="HUB_HR"?" · HR อัปให้":x.src==="LINK"?" · ผ่านลิงก์":"")}):null]),el("div",{className:"phbtns"},[x.has?null:lk,up])])})
         :[el("p",{className:"empty",text:phFilter==="todo"?"ทุกคนอัปโหลดรูปครบแล้ว":"ไม่พบรายชื่อ"})]))};
     paintList();
     parts.unshift(el("section",{className:"panel phpanel"},[el("div",{className:"ph"},[el("h3",{text:"สถานะรูปถ่ายพนักงาน"}),el("span",{className:"phsub",text:"เห็นเฉพาะฝ่าย HR"})]),
       el("div",{className:"phtools"},[tab("todo","ยังไม่มีรูป",todo.length),tab("ok","เรียบร้อยแล้ว",ok.length),tab("all","ทั้งหมด",L.length),q,
-        todo.length?(()=>{const b=el("button",{type:"button",className:"btn btn-blue",disabled:!!PREVIEW,text:"สร้างลิงก์ให้ทุกคนที่ยังไม่มีรูป ("+todo.length+")"});b.onclick=()=>makeLinks(todo.map(x=>x.id));return b})():null]),listBox]));
+        todo.length?(()=>{const b=el("button",{type:"button",className:"btn btn-blue",disabled:!!PREVIEW||PH.canEdit===false,text:"สร้างลิงก์ให้ทุกคนที่ยังไม่มีรูป ("+todo.length+")"});b.onclick=()=>makeLinks(todo.map(x=>x.id));return b})():null]),listBox]));
   }
   if(PH.isHR){const i=parts.findIndex(x=>x.classList&&x.classList.contains("phprog"));if(i>0)parts.unshift(parts.splice(i,1)[0])}
   box.replaceChildren(...parts);
@@ -2644,14 +2644,14 @@ function paintPreviewBar(){
   if(!bar){bar=el("div",{id:"pvBar",className:"pvbar"});document.querySelector(".hdr").append(bar)}
   const ex=el("button",{type:"button",className:"btn",text:"ออกจากโหมดนี้"});ex.onclick=()=>{PREVIEW=null;toast("กลับเป็นมุมมองผู้ดูแล");boot()};
   bar.replaceChildren(el("span",{html:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>'}),
-    el("span",{},["กำลังดูในมุมมองของ ",el("b",{text:ME.preview||""}),"  · role: "+({admin:"ผู้ดูแล",hr:"ฝ่าย HR",manager:"หัวหน้างาน",staff:"พนักงาน"}[ME.role]||ME.role)+" · เห็น "+links.length+" ระบบ · แดชบอร์ด "+(ME.dash||[]).length+" ระบบ"]),ex);
+    el("span",{},["กำลังดูในมุมมองของ ",el("b",{text:ME.preview||""}),"  · role: "+({admin:"ผู้ดูแล",exec:"ผู้บริหาร",hr:"ฝ่าย HR",manager:"หัวหน้างาน",staff:"พนักงาน"}[ME.role]||ME.role)+" · เห็น "+links.length+" ระบบ · แดชบอร์ด "+(ME.dash||[]).length+" ระบบ"]),ex);
 }
 async function openPreview(){
   let users=[];try{users=await run("getUsers")}catch(x){}
   const f=$("#fields");f.replaceChildren();f.style.cssText="display:grid;gap:12px";
   $("#formTitle").textContent="ดูในมุมมองของ…";
-  const opts=[["role:staff","พนักงานทั่วไป (ไม่อยู่ในรายชื่อ)"],["role:manager","หัวหน้างาน (ไม่มีแดชบอร์ดเพิ่ม)"],["role:hr","ฝ่าย HR"]]
-    .concat(users.map(u=>["email:"+u.email,(u.name||u.email)+" — "+({admin:"ผู้ดูแล",hr:"ฝ่าย HR",manager:"หัวหน้างาน",staff:"พนักงาน"}[u.role]||u.role)+(u.dash?" · dash: "+u.dash:"")]));
+  const opts=[["role:staff","พนักงานทั่วไป (ไม่อยู่ในรายชื่อ)"],["role:manager","หัวหน้างาน (ไม่มีแดชบอร์ดเพิ่ม)"],["role:hr","ฝ่าย HR"],["role:exec","ผู้บริหาร (ดูอย่างเดียว)"]]
+    .concat(users.map(u=>["email:"+u.email,(u.name||u.email)+" — "+({admin:"ผู้ดูแล",exec:"ผู้บริหาร",hr:"ฝ่าย HR",manager:"หัวหน้างาน",staff:"พนักงาน"}[u.role]||u.role)+(u.dash?" · dash: "+u.dash:"")]));
   const sel=el("select",{id:"pvSel"},opts.map(([v,t])=>el("option",{value:v,text:t})));
   const em=el("input",{id:"pvEmail",type:"text",placeholder:"หรือพิมพ์อีเมลพนักงาน เช่น somchai@ger.co.th"});
   f.append(el("label",{},["เลือกกลุ่มหรือบุคคล",sel]),el("label",{},["อีเมลอื่น (ถ้ามี)",em]),el("p",{className:"upd",text:"ใช้ดูว่าคนนั้นเห็นระบบและแดชบอร์ดอะไรบ้าง ไม่เปลี่ยนสิทธิ์จริง และแก้ไขข้อมูลไม่ได้ระหว่างดู"}));
