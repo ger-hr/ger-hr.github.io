@@ -2747,7 +2747,8 @@ function guideMaybe(){guideTile();if(!ME||ME.guest||PREVIEW||!guideClips().lengt
   /* การ์ดตัวเลขและปุ่มบริการ: ของตกแต่งมุมขวาบน สลับกันไป */
   ];
   corner.forEach(function(k,i){var n=corner.length,s=':nth-child('+n+'n+'+(i+1)+')';
-    css.push('html.xmas .kpi'+s+',html.xmas .ctile'+s+',html.xmas .qi'+s+'{background-image:'+u(k)+';background-repeat:no-repeat;background-position:right 8px top 6px;background-size:30px 30px}')});
+    css.push('html.xmas .kpi'+s+',html.xmas .ctile'+s+',html.xmas .qi'+s+'{background-image:'+u(k)+';background-repeat:no-repeat;background-position:right 8px top 6px;background-size:30px 30px}');
+    css.push('html.xmas .view[data-view="systems"] .card.tile'+s+'{background-image:'+u(k)+';background-repeat:no-repeat;background-position:right 42px top 8px;background-size:28px 28px}')});
   css.push('html.xmas .view[data-view="home"] .kpi{padding-right:40px}@media (max-width:760px){html.xmas .view[data-view="home"] .kpi{padding-right:12px;background-image:none!important}}');
   css=css.concat([
   /* การ์ดอวยพร */
