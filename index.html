@@ -2706,5 +2706,32 @@ function guideMaybe(){guideTile();if(!ME||ME.guest||PREVIEW||!guideClips().lengt
   let seen=null;try{seen=localStorage.getItem(guideKey())}catch(e){seen="1"}
   if(!seen)setTimeout(()=>{if(!$("#gdMask")&&!$("#login:not([hidden])"))guideOpen(true)},700)}
 </script>
+<script>
+/* หิมะตกช่วงคริสต์มาส (20–26 ธ.ค. ทุกปี) · ?snow=1 บังคับเปิด · ?snow=0 ปิด · ปิดเองถ้าเครื่องตั้ง "ลดการเคลื่อนไหว" */
+(function(){
+  var q=new URLSearchParams(location.search).get("snow"),d=new Date(),on=d.getMonth()===11&&d.getDate()>=20&&d.getDate()<=26;
+  if(q==="0"||!(on||q==="1"))return;
+  try{if(matchMedia("(prefers-reduced-motion: reduce)").matches&&q!=="1")return}catch(e){}
+  var c=document.createElement("canvas");c.id="xsnow";c.setAttribute("aria-hidden","true");
+  c.style.cssText="position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:95";
+  document.body.appendChild(c);
+  var g=c.getContext("2d"),sp=document.createElement("canvas"),S=32;sp.width=sp.height=S;
+  var s=sp.getContext("2d"),gr=s.createRadialGradient(S/2,S/2,0,S/2,S/2,S/2);
+  gr.addColorStop(0,"rgba(255,255,255,1)");gr.addColorStop(.45,"rgba(255,255,255,.95)");gr.addColorStop(.62,"rgba(170,195,225,.55)");gr.addColorStop(1,"rgba(170,195,225,0)");
+  s.fillStyle=gr;s.fillRect(0,0,S,S);
+  var W=0,H=0,fl=[],last=0,id=0;
+  function mk(top){var r=1.6+Math.random()*3.2;return{x:Math.random()*W,y:top?-10:Math.random()*H,r:r,vy:.35+r*.22,ph:Math.random()*6.28,sw:.25+Math.random()*.6,o:.6+Math.random()*.4}}
+  function rs(){var p=Math.min(window.devicePixelRatio||1,2);W=innerWidth;H=innerHeight;c.width=Math.round(W*p);c.height=Math.round(H*p);g.setTransform(p,0,0,p,0,0);
+    var n=Math.round(Math.max(30,Math.min(90,W*H/16000)));while(fl.length<n)fl.push(mk(false));fl.length=n}
+  function fr(t){var k=last?Math.min(3,(t-last)/16.67):1;last=t;g.clearRect(0,0,W,H);
+    for(var i=0;i<fl.length;i++){var f=fl[i];f.y+=f.vy*k;f.ph+=.013*k;f.x+=Math.sin(f.ph)*f.sw*.5*k;
+      if(f.y>H+10){fl[i]=f=mk(true)}if(f.x<-10)f.x=W+10;else if(f.x>W+10)f.x=-10;
+      g.globalAlpha=f.o;g.drawImage(sp,f.x-f.r*2,f.y-f.r*2,f.r*4,f.r*4)}
+    g.globalAlpha=1;id=requestAnimationFrame(fr)}
+  addEventListener("resize",rs);
+  document.addEventListener("visibilitychange",function(){cancelAnimationFrame(id);if(!document.hidden){last=0;id=requestAnimationFrame(fr)}});
+  rs();id=requestAnimationFrame(fr);
+})();
+</script>
 </body>
 </html>
