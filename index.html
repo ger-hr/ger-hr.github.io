@@ -2692,7 +2692,8 @@ $("#pvItem").onclick=()=>openPreview();
 var GUIDE={v:"1",clips:[
   {k:"m",t:"GE HUB · มือถือ",id:"1FK9KHprEgXmT68l7pS9xikcyUDaEHmRk",tall:true},
   {k:"d",t:"GE HUB · หน้าเว็บ",id:"19D04OY_tne4O1kgOO56dZqJny4EMjhG3",tall:false},
-  {k:"tm",t:"ระบบจองรถ · มือถือ",id:"1Na-jVQG3tSeA6KFcmc-dUtukpMsBgOU6",tall:true,hls:"v/tr-m/index.m3u8",poster:"v/tr-m/poster.jpg"}]};
+  {k:"tm",t:"ระบบจองรถ · มือถือ",id:"1Na-jVQG3tSeA6KFcmc-dUtukpMsBgOU6",tall:true,hls:"v/tr-m/index.m3u8",poster:"v/tr-m/poster.jpg"},
+  {k:"td",t:"ระบบจองรถ · หน้าเว็บ",id:"1LZnwYHG-kxZXTj8E3BcMC_wEFYOCpQyd",tall:false,hls:"v/tr-d/index.m3u8",poster:"v/tr-d/poster.jpg"}]};
 (function(){const st=document.createElement("style");st.textContent=`
 .gd-tile{display:flex;align-items:center;gap:14px;width:100%;margin:0 0 14px;padding:14px 16px;border:0;border-radius:10px;cursor:pointer;font:inherit;text-align:left;color:#fff;background:linear-gradient(100deg,#c8102e,#e2462f);box-shadow:0 6px 16px rgba(200,16,46,.22)}
 .gd-tile .gp{flex:none;width:44px;height:44px;border-radius:50%;background:#fff;display:grid;place-items:center}
@@ -2714,7 +2715,7 @@ let GD_HLS=null;function guideHls(){if(window.Hls)return Promise.resolve(true);i
 function guideKey(){return"hub-guide-"+GUIDE.v+":"+((ME&&(ME.empId||ME.email))||"x")}
 function guideTile(){const h=$("#ctilesH");if(!h||$("#gdTile")||!guideClips().length)return;
   const b=el("button",{type:"button",className:"gd-tile",id:"gdTile"});
-  b.innerHTML='<span class="gp"><svg width="20" height="20" viewBox="0 0 24 24" fill="#c8102e"><path d="M6 4l14 8-14 8z"/></svg></span><span><b>วิดีโอสอนใช้งาน</b><small>สอนใช้ทุกเมนู · แบบมือถือ แบบหน้าเว็บ · ระบบจองรถ</small></span>';
+  b.innerHTML='<span class="gp"><svg width="20" height="20" viewBox="0 0 24 24" fill="#c8102e"><path d="M6 4l14 8-14 8z"/></svg></span><span><b>วิดีโอสอนใช้งาน</b><small>สอนใช้ทุกเมนู · GE HUB และระบบจองรถ · แบบมือถือ แบบหน้าเว็บ</small></span>';
   b.onclick=()=>guideOpen();h.parentNode.insertBefore(b,h)}
 function guideOpen(first){const C=guideClips();if(!C.length)return;const old=$("#gdMask");if(old)old.remove();
   const m=el("div",{className:"gd-mask",id:"gdMask"}),box=el("div",{className:"gd-box"});m.appendChild(box);
