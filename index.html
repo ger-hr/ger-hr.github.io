@@ -2692,7 +2692,7 @@ $("#pvItem").onclick=()=>openPreview();
 var GUIDE={v:"1",clips:[
   {k:"m",t:"GE HUB · มือถือ",id:"1FK9KHprEgXmT68l7pS9xikcyUDaEHmRk",tall:true},
   {k:"d",t:"GE HUB · หน้าเว็บ",id:"19D04OY_tne4O1kgOO56dZqJny4EMjhG3",tall:false},
-  {k:"tm",t:"ระบบจองรถ · มือถือ",id:"1Na-jVQG3tSeA6KFcmc-dUtukpMsBgOU6",tall:true}]};
+  {k:"tm",t:"ระบบจองรถ · มือถือ",id:"1Na-jVQG3tSeA6KFcmc-dUtukpMsBgOU6",tall:true,hls:"v/tr-m/index.m3u8",poster:"v/tr-m/poster.jpg"}]};
 (function(){const st=document.createElement("style");st.textContent=`
 .gd-tile{display:flex;align-items:center;gap:14px;width:100%;margin:0 0 14px;padding:14px 16px;border:0;border-radius:10px;cursor:pointer;font:inherit;text-align:left;color:#fff;background:linear-gradient(100deg,#c8102e,#e2462f);box-shadow:0 6px 16px rgba(200,16,46,.22)}
 .gd-tile .gp{flex:none;width:44px;height:44px;border-radius:50%;background:#fff;display:grid;place-items:center}
@@ -2710,6 +2710,7 @@ var GUIDE={v:"1",clips:[
 .gd-ft .btn{white-space:nowrap}
 @media (max-width:519px){.gd-mask{padding:0}.gd-box{max-width:100vw;max-height:100dvh;border-radius:0;overflow-y:auto}.gd-v{margin:10px 0;padding:0;border-radius:0}.gd-v iframe{border-radius:0}}`;document.head.appendChild(st)})();
 function guideClips(){return GUIDE.clips.filter(c=>c.id)}
+let GD_HLS=null;function guideHls(){if(window.Hls)return Promise.resolve(true);if(GD_HLS)return GD_HLS;GD_HLS=new Promise(res=>{const sc=document.createElement("script");sc.src="https://cdn.jsdelivr.net/npm/hls.js@1.5.17/dist/hls.min.js";sc.onload=()=>res(!!window.Hls);sc.onerror=()=>{GD_HLS=null;res(false)};document.head.appendChild(sc)});return GD_HLS}
 function guideKey(){return"hub-guide-"+GUIDE.v+":"+((ME&&(ME.empId||ME.email))||"x")}
 function guideTile(){const h=$("#ctilesH");if(!h||$("#gdTile")||!guideClips().length)return;
   const b=el("button",{type:"button",className:"gd-tile",id:"gdTile"});
@@ -2723,7 +2724,15 @@ function guideOpen(first){const C=guideClips();if(!C.length)return;const old=$("
     // Drive's player crops a portrait clip when its frame is under ~340px wide, so never go narrower than that
     const nar=innerWidth<520,av=nar?innerWidth:Math.min(innerWidth*.96,980)-56,mh=nar?innerHeight-310:Math.min(innerHeight*.66,innerHeight-290,c.tall?760:560);
     let w,h;if(c.tall){h=Math.round(mh);w=Math.min(av,Math.max(340,Math.round(h*9/16)))}else{w=Math.min(av,Math.round(mh*16/9));h=Math.round(w*9/16)}
-    vv.innerHTML='<iframe allow="autoplay; fullscreen" allowfullscreen width="'+w+'" height="'+h+'" src="https://drive.google.com/file/d/'+c.id+'/preview"></iframe><a class="gd-open" target="_blank" rel="noopener" href="https://drive.google.com/file/d/'+c.id+'/view">วิดีโอไม่ขึ้น? กดเปิดในแอป Google Drive ›</a>'};
+    const open='<a class="gd-open" target="_blank" rel="noopener" href="https://drive.google.com/file/d/'+c.id+'/view">วิดีโอไม่ขึ้น? กดเปิดในแอป Google Drive ›</a>';
+    const drive=()=>{vv.innerHTML='<iframe allow="autoplay; fullscreen" allowfullscreen width="'+w+'" height="'+h+'" src="https://drive.google.com/file/d/'+c.id+'/preview"></iframe>'+open};
+    if(!c.hls){drive();return}
+    /* วิดีโอเก็บในเว็บ Hub เอง (ไม่ต้องผ่านตัวเล่น Drive ที่บางเครื่องขึ้น 401) · เล่นไม่ได้ค่อยถอยไปใช้ Drive */
+    vv.innerHTML='<video controls playsinline preload="metadata" width="'+w+'" height="'+h+'"'+(c.poster?' poster="'+c.poster+'"':'')+' style="background:#000;border-radius:8px;display:block;max-width:100%"></video>'+open;
+    const v=vv.querySelector("video");let gone=false;const fb=()=>{if(gone||!v.isConnected)return;gone=true;drive()};
+    v.addEventListener("error",fb);
+    const viaHls=()=>{const hl=new Hls({maxBufferLength:30});hl.on(Hls.Events.ERROR,(e,d)=>{if(d&&d.fatal){try{hl.destroy()}catch(x){}fb()}});hl.loadSource(c.hls);hl.attachMedia(v)};
+    guideHls().then(ok=>{if(!v.isConnected)return;if(ok&&window.Hls&&Hls.isSupported())viaHls();else if(v.canPlayType("application/vnd.apple.mpegurl"))v.src=c.hls;else fb()})};
   if(C.length>1)C.forEach(c=>{const t=el("button",{type:"button",text:c.t});t.dataset.k=c.k;t.onclick=()=>play(c);tabs.appendChild(t)});
   const ft=el("div",{className:"gd-ft"});
   if(first){ft.innerHTML='<label><input type="checkbox" id="gdNo" checked> ไม่ต้องแสดงอัตโนมัติอีก (ดูซ้ำได้ที่ปุ่ม "วิดีโอสอนใช้งาน" ในหน้าหลัก)</label>'}
